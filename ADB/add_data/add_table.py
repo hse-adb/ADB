@@ -765,7 +765,7 @@ def add_language(table: str, language_id: int):
     for row in data[1:]:
         row = row + [''] * max(0, len(data[0]) - len(row))
         frame_value = row[columns['frame']].strip()
-        if not frame_value or frame_value == '0':
+        if not frame_value or frame_value in {'0', '-'}:
             continue
         term = get_row_term(row, columns)
         if not term:
