@@ -19,7 +19,9 @@ setup(
     include_package_data=True,
     zip_safe=False,
     install_requires=[
-        'clld',
+        'clld[initdb]',
+        'pycldf<2',
+        'clldutils<4',
 
 ],
 extras_require={

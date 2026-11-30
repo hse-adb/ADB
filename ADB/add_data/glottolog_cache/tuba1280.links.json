@@ -1,0 +1,17 @@
+{
+  "glottolog_links": [
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tubalar_language",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q3532774",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {}
+}

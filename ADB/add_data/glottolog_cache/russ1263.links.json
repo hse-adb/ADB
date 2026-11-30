@@ -1,0 +1,73 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[rus] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/rus",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[rus] at OLAC",
+      "url": "http://www.language-archives.org/language/rus",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[rus] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=rus",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Russian at Grambank",
+      "url": "https://grambank.clld.org/languages/russ1263",
+      "icon_url": "https://glottolog.org/static/grambank.png",
+      "icon_alt": "Grambank"
+    },
+    {
+      "label": "Russian at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_rus",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Russian_language",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/russ1263",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q7737",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_rus",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Indo-European",
+        "url": "https://wals.info/languoid/family/indoeuropean"
+      },
+      {
+        "label": "Genus",
+        "value": "Slavic",
+        "url": "https://wals.info/languoid/genus/slavic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

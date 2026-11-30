@@ -1,0 +1,79 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[yrk] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/yrk",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[yrk] at OLAC",
+      "url": "http://www.language-archives.org/language/yrk",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[yrk] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=yrk",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Nenets at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_ntu",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Tundra Nenets at Endangered Languages Project",
+      "url": "https://endangeredlanguages.com/elp-language/2062",
+      "icon_url": "https://glottolog.org/static/ELP.png",
+      "icon_alt": "Endangered Languages Project"
+    },
+    {
+      "label": "Tundra Nenets at Grambank",
+      "url": "https://grambank.clld.org/languages/nene1249",
+      "icon_url": "https://glottolog.org/static/grambank.png",
+      "icon_alt": "Grambank"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tundra_Nenets_language",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/nene1249",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q1564258",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_ntu",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Uralic",
+        "url": "https://wals.info/languoid/family/uralic"
+      },
+      {
+        "label": "Genus",
+        "value": "Samoyedic",
+        "url": "https://wals.info/languoid/genus/samoyedic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

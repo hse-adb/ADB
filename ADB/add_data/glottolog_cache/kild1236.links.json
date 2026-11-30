@@ -1,0 +1,78 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[sjd] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/sjd",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[sjd] at OLAC",
+      "url": "http://www.language-archives.org/language/sjd",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[sjd] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=sjd",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Kildin Saami at Endangered Languages Project",
+      "url": "https://endangeredlanguages.com/elp-language/3565",
+      "icon_url": "https://glottolog.org/static/ELP.png",
+      "icon_alt": "Endangered Languages Project"
+    },
+    {
+      "label": "Saami (Kildin) at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_ski",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kildin_S%C3%A1mi",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/kild1236",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q33656",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_ski",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Uralic",
+        "url": "https://wals.info/languoid/family/uralic"
+      },
+      {
+        "label": "Subfamily",
+        "value": "Finno-Ugric",
+        "url": ""
+      },
+      {
+        "label": "Genus",
+        "value": "Saami",
+        "url": "https://wals.info/languoid/genus/saami"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

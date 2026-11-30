@@ -47,6 +47,12 @@
           },
           {
             "name": "Family_level_ID"
+          },
+          {
+            "name": "Glottolog_links"
+          },
+          {
+            "name": "WALS_info"
           }
         ],
         "primaryKey": "language_id",

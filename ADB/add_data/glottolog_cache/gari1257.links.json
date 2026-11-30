@@ -1,0 +1,24 @@
+{
+  "glottolog_links": [],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_nai",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Altaic",
+        "url": "https://wals.info/languoid/family/altaic"
+      },
+      {
+        "label": "Genus",
+        "value": "Tungusic",
+        "url": "https://wals.info/languoid/genus/tungusic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

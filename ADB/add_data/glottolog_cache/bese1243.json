@@ -1,0 +1,47 @@
+{
+  "pk": 4900,
+  "hid": null,
+  "father_pk": 3089,
+  "family_pk": 351,
+  "level": "dialect",
+  "bookkeeping": false,
+  "category": "Dialect",
+  "newick": "'Besermyan [bese1243]':1",
+  "child_family_count": 0,
+  "child_language_count": 0,
+  "child_dialect_count": 0,
+  "macroareas": {},
+  "jsondata": {
+    "iso_retirement": null,
+    "ethnologue_comment": null,
+    "links": [
+      {
+        "url": "https://phoible.org/languages/bese1243",
+        "label": null
+      }
+    ]
+  },
+  "id": "bese1243",
+  "name": "Besermyan",
+  "description": null,
+  "markup_description": null,
+  "latitude": null,
+  "longitude": null,
+  "classification": [
+    {
+      "name": "Uralic",
+      "id": "ural1272",
+      "url": "https://glottolog.org/resource/languoid/id/ural1272"
+    },
+    {
+      "name": "Permian",
+      "id": "perm1256",
+      "url": "https://glottolog.org/resource/languoid/id/perm1256"
+    },
+    {
+      "name": "Udmurt",
+      "id": "udmu1245",
+      "url": "https://glottolog.org/resource/languoid/id/udmu1245"
+    }
+  ]
+}

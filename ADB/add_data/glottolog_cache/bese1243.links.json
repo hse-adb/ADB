@@ -1,0 +1,36 @@
+{
+  "glottolog_links": [
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/bese1243",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_udm",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Uralic",
+        "url": "https://wals.info/languoid/family/uralic"
+      },
+      {
+        "label": "Subfamily",
+        "value": "Finno-Ugric",
+        "url": ""
+      },
+      {
+        "label": "Genus",
+        "value": "Permic",
+        "url": "https://wals.info/languoid/genus/permic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

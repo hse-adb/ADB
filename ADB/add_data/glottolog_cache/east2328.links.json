@@ -1,0 +1,78 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[mhr] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/mhr",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[mhr] at OLAC",
+      "url": "http://www.language-archives.org/language/mhr",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[mhr] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=mhr",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Eastern Mari at Endangered Languages Project",
+      "url": "https://endangeredlanguages.com/elp-language/3203",
+      "icon_url": "https://glottolog.org/static/ELP.png",
+      "icon_alt": "Endangered Languages Project"
+    },
+    {
+      "label": "Mari (Meadow) at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_mme",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Meadow_Mari_language",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/east2328",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q3906614",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_mme",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Uralic",
+        "url": "https://wals.info/languoid/family/uralic"
+      },
+      {
+        "label": "Subfamily",
+        "value": "Finno-Ugric",
+        "url": ""
+      },
+      {
+        "label": "Genus",
+        "value": "Mari",
+        "url": "https://wals.info/languoid/genus/mari"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

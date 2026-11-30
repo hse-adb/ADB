@@ -1,0 +1,42 @@
+{
+  "pk": 4380,
+  "hid": null,
+  "father_pk": 2737,
+  "family_pk": 247,
+  "level": "dialect",
+  "bookkeeping": false,
+  "category": "Dialect",
+  "newick": "(('Bolon Nanai [bolo1269]':1,'Dzhuen [dzhu1239]':1,'Torgon [torg1246]':1)'Central Nanai [cent2414]':1,('Bicin [bici1234]':1,'Samar [sama1318]':1)'Garin [gari1257]':1)'Nuclear Nanai [akan1248]':1",
+  "child_family_count": 0,
+  "child_language_count": 0,
+  "child_dialect_count": 7,
+  "macroareas": {},
+  "jsondata": {
+    "iso_retirement": null,
+    "ethnologue_comment": null,
+    "links": []
+  },
+  "id": "akan1248",
+  "name": "Nuclear Nanai",
+  "description": null,
+  "markup_description": null,
+  "latitude": null,
+  "longitude": null,
+  "classification": [
+    {
+      "name": "Tungusic",
+      "id": "tung1282",
+      "url": "https://glottolog.org/resource/languoid/id/tung1282"
+    },
+    {
+      "name": "Central-Western Tungusic",
+      "id": "orok1264",
+      "url": "https://glottolog.org/resource/languoid/id/orok1264"
+    },
+    {
+      "name": "Nanai",
+      "id": "nana1257",
+      "url": "https://glottolog.org/resource/languoid/id/nana1257"
+    }
+  ]
+}

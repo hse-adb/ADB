@@ -1,0 +1,79 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[ady] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/ady",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[ady] at OLAC",
+      "url": "http://www.language-archives.org/language/ady",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[ady] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=ady",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Adyghe (Abzakh) at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_ady",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Adyghe (Shapsugh) at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_ash",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Adyghe (Temirgoy) at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_adt",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Adyghe_language",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/adyg1241",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q27776",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_ady",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Northwest Caucasian",
+        "url": "https://wals.info/languoid/family/northwestcaucasian"
+      },
+      {
+        "label": "Genus",
+        "value": "Northwest Caucasian",
+        "url": "https://wals.info/languoid/genus/northwestcaucasian"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

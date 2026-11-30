@@ -1,0 +1,113 @@
+{
+  "pk": 17202,
+  "hid": null,
+  "father_pk": 14493,
+  "family_pk": 184,
+  "level": "dialect",
+  "bookkeeping": false,
+  "category": "Dialect",
+  "newick": "'West Tatar [west2405]':1",
+  "child_family_count": 0,
+  "child_language_count": 0,
+  "child_dialect_count": 0,
+  "macroareas": {},
+  "jsondata": {
+    "iso_retirement": null,
+    "ethnologue_comment": null,
+    "links": [
+      {
+        "url": "https://www.wikidata.org/entity/Q7224748",
+        "label": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mishar_Tatar_dialect",
+        "label": null
+      }
+    ],
+    "meds": [
+      [
+        "678176",
+        "wordlist_or_less",
+        1998,
+        3,
+        "Ishakov, D. M. and Muhametshin, Ju. G. and Suslova, S. V. and Urazmanova, R. K. and Halikov, N. A. 1998"
+      ],
+      [
+        "677841",
+        "wordlist_or_less",
+        1995,
+        0,
+        "Grishin, Ja. Ja. 1995"
+      ],
+      [
+        "686245",
+        "wordlist_or_less",
+        1905,
+        0,
+        "Shimelevich, M. 1905"
+      ],
+      [
+        "683164",
+        "wordlist_or_less",
+        1902,
+        0,
+        "Muhlinskij, A. 1902"
+      ],
+      [
+        "687531",
+        "wordlist_or_less",
+        1896,
+        0,
+        "Tuhan-Baranowski, M. 1896"
+      ]
+    ]
+  },
+  "id": "west2405",
+  "name": "West Tatar",
+  "description": null,
+  "markup_description": null,
+  "latitude": null,
+  "longitude": null,
+  "classification": [
+    {
+      "name": "Turkic",
+      "id": "turk1311",
+      "url": "https://glottolog.org/resource/languoid/id/turk1311"
+    },
+    {
+      "name": "Common Turkic",
+      "id": "comm1245",
+      "url": "https://glottolog.org/resource/languoid/id/comm1245"
+    },
+    {
+      "name": "Kipchak-Turkestan",
+      "id": "kipc1240",
+      "url": "https://glottolog.org/resource/languoid/id/kipc1240"
+    },
+    {
+      "name": "Kipchak",
+      "id": "kipc1239",
+      "url": "https://glottolog.org/resource/languoid/id/kipc1239"
+    },
+    {
+      "name": "Northwest Kipchak",
+      "id": "nort3424",
+      "url": "https://glottolog.org/resource/languoid/id/nort3424"
+    },
+    {
+      "name": "North Kipchak",
+      "id": "nort2696",
+      "url": "https://glottolog.org/resource/languoid/id/nort2696"
+    },
+    {
+      "name": "Bashkiric",
+      "id": "bash1267",
+      "url": "https://glottolog.org/resource/languoid/id/bash1267"
+    },
+    {
+      "name": "Tatar",
+      "id": "tata1255",
+      "url": "https://glottolog.org/resource/languoid/id/tata1255"
+    }
+  ]
+}

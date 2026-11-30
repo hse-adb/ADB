@@ -1,0 +1,51 @@
+{
+  "glottolog_links": [
+    {
+      "label": "Kalmyk at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_kmk",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kalmyk_Oirat",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q33634",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_kmk",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Altaic",
+        "url": "https://wals.info/languoid/family/altaic"
+      },
+      {
+        "label": "Genus",
+        "value": "Mongolic",
+        "url": "https://wals.info/languoid/genus/mongolic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "China",
+        "url": "https://wals.info/country/CN"
+      },
+      {
+        "label": "Mongolia",
+        "url": "https://wals.info/country/MN"
+      },
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

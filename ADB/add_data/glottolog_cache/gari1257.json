@@ -1,0 +1,47 @@
+{
+  "pk": 6499,
+  "hid": null,
+  "father_pk": 4380,
+  "family_pk": 247,
+  "level": "dialect",
+  "bookkeeping": false,
+  "category": "Dialect",
+  "newick": "('Bicin [bici1234]':1,'Samar [sama1318]':1)'Garin [gari1257]':1",
+  "child_family_count": 0,
+  "child_language_count": 0,
+  "child_dialect_count": 2,
+  "macroareas": {},
+  "jsondata": {
+    "iso_retirement": null,
+    "ethnologue_comment": null,
+    "links": []
+  },
+  "id": "gari1257",
+  "name": "Garin",
+  "description": null,
+  "markup_description": null,
+  "latitude": null,
+  "longitude": null,
+  "classification": [
+    {
+      "name": "Tungusic",
+      "id": "tung1282",
+      "url": "https://glottolog.org/resource/languoid/id/tung1282"
+    },
+    {
+      "name": "Central-Western Tungusic",
+      "id": "orok1264",
+      "url": "https://glottolog.org/resource/languoid/id/orok1264"
+    },
+    {
+      "name": "Nanai",
+      "id": "nana1257",
+      "url": "https://glottolog.org/resource/languoid/id/nana1257"
+    },
+    {
+      "name": "Nuclear Nanai",
+      "id": "akan1248",
+      "url": "https://glottolog.org/resource/languoid/id/akan1248"
+    }
+  ]
+}

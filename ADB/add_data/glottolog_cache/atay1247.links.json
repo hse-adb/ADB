@@ -1,0 +1,73 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[tay] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/tay",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[tay] at OLAC",
+      "url": "http://www.language-archives.org/language/tay",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[tay] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=tay",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Atayal at Grambank",
+      "url": "https://grambank.clld.org/languages/atay1247",
+      "icon_url": "https://glottolog.org/static/grambank.png",
+      "icon_alt": "Grambank"
+    },
+    {
+      "label": "Atayal at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_ata",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atayal_language",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "PHOIBLE",
+      "url": "https://phoible.org/languages/atay1247",
+      "icon_url": "https://glottolog.org/static/phoible.png",
+      "icon_alt": "PHOIBLE"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q715766",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_ata",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Austronesian",
+        "url": "https://wals.info/languoid/family/austronesian"
+      },
+      {
+        "label": "Genus",
+        "value": "Atayalic",
+        "url": "https://wals.info/languoid/genus/atayalic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Taiwan",
+        "url": "https://wals.info/country/TW"
+      }
+    ]
+  }
+}

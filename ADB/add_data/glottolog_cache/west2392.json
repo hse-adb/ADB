@@ -1,0 +1,82 @@
+{
+  "pk": 3100,
+  "hid": "mrj",
+  "father_pk": 1657,
+  "family_pk": 351,
+  "level": "language",
+  "bookkeeping": false,
+  "category": "Spoken L1 Language",
+  "newick": "('Kozymodemyan [kozy1238]':1,'Yaran [yara1249]':1)'Western Mari [west2392][mrj]-l-':1",
+  "child_family_count": 0,
+  "child_language_count": 0,
+  "child_dialect_count": 2,
+  "macroareas": {},
+  "jsondata": {
+    "iso_retirement": null,
+    "ethnologue_comment": null,
+    "links": [
+      {
+        "url": "https://lexibank.clld.org/languages/northeuralex-mrj",
+        "label": "Hill Mari"
+      },
+      {
+        "url": "https://wals.info/languoid/lect/wals_code_mah",
+        "label": "Mari (Hill)"
+      },
+      {
+        "url": "https://endangeredlanguages.com/elp-language/1825",
+        "label": "Western Mari"
+      },
+      {
+        "url": "https://grambank.clld.org/languages/west2392",
+        "label": "Western Mari"
+      },
+      {
+        "url": "https://phoible.org/languages/west2392",
+        "label": null
+      }
+    ],
+    "meds": [
+      [
+        "695087",
+        "long_grammar",
+        2023,
+        1008,
+        "E. V. Kaškin 2023"
+      ],
+      [
+        "75914",
+        "grammar",
+        2003,
+        293,
+        "Vasilev, Valerian Michailovic and Ucaev, Zinovij Vasil'evic 2003"
+      ],
+      [
+        "41882",
+        "grammar",
+        1902,
+        231,
+        "Ramstedt, Gustaf John 1902"
+      ]
+    ]
+  },
+  "id": "west2392",
+  "name": "Western Mari",
+  "description": null,
+  "markup_description": null,
+  "latitude": 56.22,
+  "longitude": 46.569,
+  "classification": [
+    {
+      "name": "Uralic",
+      "id": "ural1272",
+      "url": "https://glottolog.org/resource/languoid/id/ural1272"
+    },
+    {
+      "name": "Mari",
+      "id": "mari1278",
+      "url": "https://glottolog.org/resource/languoid/id/mari1278"
+    }
+  ],
+  "iso639-3": "mrj"
+}

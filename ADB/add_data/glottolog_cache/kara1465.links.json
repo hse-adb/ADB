@@ -1,0 +1,61 @@
+{
+  "glottolog_links": [
+    {
+      "label": "[krc] at ISO 639-3",
+      "url": "https://iso639-3.sil.org/code/krc",
+      "icon_url": "https://glottolog.org/static/sil.gif",
+      "icon_alt": "ISO 639-3"
+    },
+    {
+      "label": "[krc] at OLAC",
+      "url": "http://www.language-archives.org/language/krc",
+      "icon_url": "https://glottolog.org/static/olac.png",
+      "icon_alt": "OLAC"
+    },
+    {
+      "label": "[krc] at IMTVault",
+      "url": "https://imtvault.org/?languageiso6393%5B0%5D=krc",
+      "icon_url": "https://glottolog.org/static/imtvault.png",
+      "icon_alt": "IMTVault"
+    },
+    {
+      "label": "Karachay-Balkar at WALS",
+      "url": "https://wals.info/languoid/lect/wals_code_krc",
+      "icon_url": "https://glottolog.org/static/wals.png",
+      "icon_alt": "WALS"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Karachay-Balkar",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    },
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q33714",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_krc",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Altaic",
+        "url": "https://wals.info/languoid/family/altaic"
+      },
+      {
+        "label": "Genus",
+        "value": "Turkic",
+        "url": "https://wals.info/languoid/genus/turkic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}

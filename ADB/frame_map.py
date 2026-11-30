@@ -21,9 +21,7 @@ PALETTE = [
     '#e15759',
 ]
 
-UNIQUE_COLOR = '#8a8f98'
 NO_DATA_COLOR = '#d9dde3'
-UNIQUE_ID = 'unique'
 NO_DATA_ID = 'no-data'
 
 
@@ -46,16 +44,13 @@ def build_frame_map_data(frame_groups):
             value_order.append(value)
         languages_by_value[value].add(group.variety_pk)
 
-    repeated_values = [
-        value for value in value_order if len(languages_by_value[value]) > 1
-    ]
     value_ids = {
         value: 'value-{}'.format(index)
-        for index, value in enumerate(repeated_values)
+        for index, value in enumerate(value_order)
     }
 
     legend_values = []
-    for index, value in enumerate(repeated_values):
+    for index, value in enumerate(value_order):
         legend_values.append({
             'id': value_ids[value],
             'label': value,
@@ -69,7 +64,6 @@ def build_frame_map_data(frame_groups):
     }
 
     sectors_by_language = {}
-    has_unique = False
     has_no_data = False
     for language_pk, values in values_by_language.items():
         sectors = []
@@ -83,7 +77,7 @@ def build_frame_map_data(frame_groups):
                     'css_var': '--frame-map-no-data',
                     'kind': 'no-data',
                 })
-            elif value in value_ids:
+            else:
                 legend_value = legend_by_value[value]
                 sectors.append({
                     'id': legend_value['id'],
@@ -92,15 +86,7 @@ def build_frame_map_data(frame_groups):
                     'css_var': legend_value['css_var'],
                     'kind': 'value',
                 })
-            else:
-                has_unique = True
-                sectors.append({
-                    'id': UNIQUE_ID,
-                    'label': value,
-                    'color': UNIQUE_COLOR,
-                    'css_var': '--frame-map-unique',
-                    'kind': 'unique',
-                })
+        sectors.sort(key=lambda sector: sector['id'])
         sectors_by_language[language_pk] = sectors or [{
             'id': NO_DATA_ID,
             'label': 'no data',
@@ -114,9 +100,7 @@ def build_frame_map_data(frame_groups):
     return {
         'legend_values': legend_values,
         'sectors_by_language': sectors_by_language,
-        'has_unique': has_unique,
         'has_no_data': has_no_data,
-        'unique_color': UNIQUE_COLOR,
         'no_data_color': NO_DATA_COLOR,
     }
 
@@ -127,7 +111,6 @@ def css_variables(map_data):
         for item in map_data['legend_values']
     ]
     values.extend([
-        '--frame-map-unique: {}'.format(map_data['unique_color']),
         '--frame-map-no-data: {}'.format(map_data['no_data_color']),
     ])
     return '; '.join(values)

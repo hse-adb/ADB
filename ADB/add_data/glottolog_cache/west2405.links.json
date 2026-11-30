@@ -1,0 +1,37 @@
+{
+  "glottolog_links": [
+    {
+      "label": "Wikidata",
+      "url": "https://www.wikidata.org/entity/Q7224748",
+      "icon_url": "https://glottolog.org/static/wikidata.png",
+      "icon_alt": "Wikidata"
+    },
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mishar_Tatar_dialect",
+      "icon_url": "https://glottolog.org/static/wikipedia.png",
+      "icon_alt": "Wikipedia"
+    }
+  ],
+  "wals_info": {
+    "source_url": "https://wals.info/languoid/lect/wals_code_tvo",
+    "breadcrumb": [
+      {
+        "label": "Family",
+        "value": "Altaic",
+        "url": "https://wals.info/languoid/family/altaic"
+      },
+      {
+        "label": "Genus",
+        "value": "Turkic",
+        "url": "https://wals.info/languoid/genus/turkic"
+      }
+    ],
+    "spoken_in": [
+      {
+        "label": "Russia",
+        "url": "https://wals.info/country/RU"
+      }
+    ]
+  }
+}
