@@ -18,10 +18,40 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 import subprocess
+import tempfile
 import time
 from urllib.request import urlopen
 
 OUTPUT = Path("static-site")
+
+# Version-control metadata inside OUTPUT must survive a rebuild.
+PRESERVED_NAMES = {".git"}
+
+# Entries written by this script; stale ones are removed on rebuild.
+GENERATED_NAMES = {".nojekyll"}
+
+
+def reset_output_dir(output_dir: Path):
+    """
+    Clear generated content without deleting OUTPUT itself.
+
+    OUTPUT may be a git repository, so it cannot simply be
+    removed and recreated: everything except version-control
+    metadata is deleted.
+    """
+    for entry in output_dir.iterdir():
+        if (
+            entry.name in PRESERVED_NAMES
+            or entry.name in GENERATED_NAMES
+        ):
+            continue
+
+        if entry.is_dir() and not entry.is_symlink():
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
+
+    (output_dir / ".nojekyll").unlink(missing_ok=True)
 
 # Anything with one of these suffixes is a file/resource rather
 # than an HTML page.
@@ -1075,7 +1105,7 @@ class StaticBuilder:
 
     def run(self):
         if OUTPUT.exists():
-            shutil.rmtree(OUTPUT)
+            reset_output_dir(OUTPUT)
 
         OUTPUT.mkdir(
             parents=True,
@@ -1096,6 +1126,8 @@ class StaticBuilder:
                 "response",
                 self.save_response_asset,
             )
+
+            error_list: list[Exception] = []
 
             while self.queue:
                 public_url = self.queue.popleft()
@@ -1143,6 +1175,7 @@ class StaticBuilder:
                     print(
                         f"  ERROR: {exc}"
                     )
+                    error_list.append(exc)
                     continue
 
                 final_public_url = self.canonical_url(
@@ -1224,6 +1257,114 @@ class StaticBuilder:
             f"into {OUTPUT}/"
         )
 
+        if error_list:
+            print(
+                f"{len(error_list)} error(s), "
+                "re-raising the first one:"
+            )
+            raise error_list[0]
+
+
+def check_step(step: str):
+    """
+    Validate a page path given to --page.
+
+    Accepted forms:
+
+        /languages
+        /frames/1
+    """
+    if not step.startswith("/") or step.startswith("//"):
+        raise SystemExit(
+            f"--page must be a root-relative path such as "
+            f"/languages, got: {step!r}"
+        )
+
+    if step != "/" and step.endswith("/"):
+        step = step.rstrip("/")
+
+    return step
+
+
+def existing_output_path(step: str) -> Path:
+    """
+    Find the file of an already generated page.
+
+    /languages      -> static-site/languages/index.html
+    /frames/1       -> static-site/frames/1/index.html
+    /               -> static-site/index.html
+    """
+    output_dir = OUTPUT / step.strip("/")
+
+    for name in ("index.html", f"{step.rsplit('/', 1)[-1]}.html"):
+        if (output_dir / name).is_file():
+            return output_dir / name
+
+    raise SystemExit(
+        f"No generated page for {step} in {OUTPUT}/: "
+        f"run a full build first"
+    )
+
+
+def output_stats(output_dir: Path) -> dict[str, str]:
+    """Content digest of every file in a directory."""
+    result = {}
+
+    for path in output_dir.rglob("*"):
+        if not path.is_file():
+            continue
+
+        if ".git" in path.relative_to(output_dir).parts:
+            continue
+
+        result[path.relative_to(output_dir).as_posix()] = (
+            hashlib.sha256(path.read_bytes()).hexdigest()
+        )
+
+    return result
+
+
+def restore_other_files(
+    output_dir: Path,
+    backup_dir: Path,
+    expected: set[str],
+) -> list[str]:
+    """
+    Put back everything a partial build was not supposed to change.
+
+    builder.run() clears the output directory first and rewrites
+    every stylesheet in it. When only some pages are rebuilt,
+    every other file has to come back exactly as it was.
+
+    expected lists the files (from backup_dir) that the partial
+    build is allowed to change, i.e. the re-rendered pages.
+    """
+    current = output_stats(output_dir)
+
+    previous = output_stats(backup_dir)
+
+    restored = []
+
+    for name, digest in previous.items():
+        if name in expected:
+            continue
+
+        if current.get(name) == digest:
+            continue
+
+        target = output_dir / name
+
+        target.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        shutil.copy2(backup_dir / name, target)
+
+        restored.append(name)
+
+    return sorted(restored)
+
 
 def wait_for_server(
     url: str,
@@ -1265,7 +1406,23 @@ def main():
         default="http://127.0.0.1:6543",
     )
 
+    parser.add_argument(
+        "--page",
+        action="append",
+        metavar="PATH",
+        help=(
+            "Re-render only this page (repeatable), e.g. "
+            "--page /languages. The rest of static-site/ is left "
+            "untouched, so a full build must exist already."
+        ),
+    )
+
     args = parser.parse_args()
+
+    pages = [check_step(step) for step in args.page or []]
+
+    for step in pages:
+        existing_output_path(step)
 
     server = subprocess.Popen(
         [
@@ -1290,7 +1447,48 @@ def main():
             args.origin
         )
 
-        builder.run()
+        if not pages:
+            builder.run()
+
+        else:
+            # builder.run() clears the output directory first and
+            # rewrites every stylesheet in it, so a partial build
+            # goes through the same path and the untouched files
+            # are put back afterwards.
+            backup_dir = Path(tempfile.mkdtemp(prefix="static-site-"))
+
+            shutil.copytree(
+                OUTPUT,
+                backup_dir / "backup",
+                ignore=shutil.ignore_patterns(".git"),
+            )
+
+            try:
+                builder.queue = deque(pages)
+
+                builder.run()
+
+                # Links followed from the requested pages may
+                # re-render others; those count as expected output.
+                expected = {
+                    html_output_path(
+                        public_url
+                    ).relative_to(OUTPUT).as_posix()
+                    for public_url in builder.seen
+                }
+
+                restored = restore_other_files(
+                    output_dir=OUTPUT,
+                    backup_dir=backup_dir / "backup",
+                    expected=expected,
+                )
+
+            finally:
+                shutil.rmtree(backup_dir)
+
+            print(
+                f"Restored {len(restored)} unrelated file(s)"
+            )
 
     finally:
         print("Stopping CLLD server...")
