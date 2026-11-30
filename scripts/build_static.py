@@ -17,7 +17,9 @@ from urllib.parse import (
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
+import socket
 import subprocess
+import sys
 import tempfile
 import time
 from urllib.request import urlopen
@@ -878,11 +880,62 @@ def reset_datatables(page):
         result,
     )
 
+
+ONLY_SERVER_MAP_DATA_SCRIPT = r"""
+() => {
+    const found = [];
+
+    for (const script of document.querySelectorAll('script:not([src])')) {
+        const code = script.textContent || '';
+
+        if (!code.includes('CLLD.map(')) {
+            continue;
+        }
+
+        // Map layers are passed as data objects. A string is the URL
+        // of a GeoJSON document, which the browser would have to
+        // request from the server rendering the page.
+        const pattern = /"([^"]*)"\s*:\s*"[^"]*\.geojson(?:\?[^"]*)?"/g;
+        let match;
+
+        while ((match = pattern.exec(code)) !== null) {
+            found.push(match[0]);
+        }
+    }
+
+    return found;
+}
+"""
+
+
+def server_side_map_data(page) -> list[str]:
+    """
+    Map layers of a page that still have to be fetched from the server.
+
+    Such layers only work while the rendering server is reachable,
+    so they cannot be part of the static site. They are reported
+    rather than awaited: the maps of this application are inlined
+    when ?static=1 is passed (see ADB.maps), and a page that goes
+    back to server-side data should fail the build, not wait for a
+    request that is about to be missing.
+    """
+    try:
+        return page.evaluate(
+            ONLY_SERVER_MAP_DATA_SCRIPT
+        )
+    except Exception:
+        return []
+
+
 class StaticBuilder:
-    def __init__(self, origin: str):
+    def __init__(self, origin: str, partial: bool = False):
         self.origin = origin.rstrip("/")
         self.queue = deque(["/"])
         self.seen = set()
+
+        # A partial build re-renders a few pages only and must
+        # leave the rest of OUTPUT untouched, even if it fails.
+        self.partial = partial
 
         # Maps canonical URL -> generated file.
         self.generated = {}
@@ -1104,7 +1157,7 @@ class StaticBuilder:
                 self.queue.append(canonical)
 
     def run(self):
-        if OUTPUT.exists():
+        if OUTPUT.exists() and not self.partial:
             reset_output_dir(OUTPUT)
 
         OUTPUT.mkdir(
@@ -1154,17 +1207,39 @@ class StaticBuilder:
                 try:
                     response = page.goto(
                         build_url,
-                        wait_until="networkidle",
+                        wait_until="load",
                         timeout=60_000,
                     )
 
                     if response is None:
                         print("  no response")
+                        error_list.append(
+                            RuntimeError(f"No response for {public_url}")
+                        )
                         continue
 
                     if response.status >= 400:
                         print(
                             f"  HTTP {response.status}"
+                        )
+                        error_list.append(
+                            RuntimeError(
+                                f"HTTP {response.status} for {public_url}"
+                            )
+                        )
+                        continue
+
+                    # Maps are inlined for ?static=1 pages, so their
+                    # data must already be in the document.
+                    server_data = server_side_map_data(page)
+
+                    if server_data:
+                        print(f"  server-side map data: {server_data}")
+                        error_list.append(
+                            RuntimeError(
+                                f"{public_url} needs the server for its "
+                                f"map data: {server_data}"
+                            )
                         )
                         continue
 
@@ -1294,11 +1369,10 @@ def existing_output_path(step: str) -> Path:
     /frames/1       -> static-site/frames/1/index.html
     /               -> static-site/index.html
     """
-    output_dir = OUTPUT / step.strip("/")
+    target = html_output_path(step)
 
-    for name in ("index.html", f"{step.rsplit('/', 1)[-1]}.html"):
-        if (output_dir / name).is_file():
-            return output_dir / name
+    if target.is_file():
+        return target
 
     raise SystemExit(
         f"No generated page for {step} in {OUTPUT}/: "
@@ -1306,64 +1380,19 @@ def existing_output_path(step: str) -> Path:
     )
 
 
-def output_stats(output_dir: Path) -> dict[str, str]:
-    """Content digest of every file in a directory."""
-    result = {}
+def port_is_free(origin: str) -> bool:
+    """Whether the port of the temporary server can be used."""
+    parts = urlsplit(origin)
 
-    for path in output_dir.rglob("*"):
-        if not path.is_file():
-            continue
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
-        if ".git" in path.relative_to(output_dir).parts:
-            continue
+        try:
+            sock.bind((parts.hostname or "127.0.0.1", parts.port or 80))
+        except OSError:
+            return False
 
-        result[path.relative_to(output_dir).as_posix()] = (
-            hashlib.sha256(path.read_bytes()).hexdigest()
-        )
-
-    return result
-
-
-def restore_other_files(
-    output_dir: Path,
-    backup_dir: Path,
-    expected: set[str],
-) -> list[str]:
-    """
-    Put back everything a partial build was not supposed to change.
-
-    builder.run() clears the output directory first and rewrites
-    every stylesheet in it. When only some pages are rebuilt,
-    every other file has to come back exactly as it was.
-
-    expected lists the files (from backup_dir) that the partial
-    build is allowed to change, i.e. the re-rendered pages.
-    """
-    current = output_stats(output_dir)
-
-    previous = output_stats(backup_dir)
-
-    restored = []
-
-    for name, digest in previous.items():
-        if name in expected:
-            continue
-
-        if current.get(name) == digest:
-            continue
-
-        target = output_dir / name
-
-        target.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        shutil.copy2(backup_dir / name, target)
-
-        restored.append(name)
-
-    return sorted(restored)
+    return True
 
 
 def wait_for_server(
@@ -1424,18 +1453,38 @@ def main():
     for step in pages:
         existing_output_path(step)
 
+    if not port_is_free(args.origin):
+        raise SystemExit(
+            f"Something is already listening on {args.origin}. "
+            "Stop it or pass another --origin, otherwise the pages "
+            "would come from that server instead of the temporary "
+            "one started here."
+        )
+
+    print("Starting CLLD server...")
+
+    # The server must run in this script's environment: pages are
+    # rendered with ?static=1, which needs the packages listed in
+    # static_requirements.txt, but a "pserve" found on PATH may
+    # belong to a different Python.
+    #
+    # Its log goes to a file, not to a pipe: waiting for the
+    # process would block once an unread pipe fills up.
+    log_path = Path(tempfile.mkstemp(prefix="clld-server-", suffix=".log")[1])
+
     server = subprocess.Popen(
         [
-            "pserve",
+            sys.executable,
+            "-m",
+            "pyramid.scripts.pserve",
             args.config,
         ],
-        stdout=subprocess.PIPE,
+        stdout=log_path.open("w"),
         stderr=subprocess.STDOUT,
         text=True,
     )
 
     try:
-        print("Starting CLLD server...")
         wait_for_server(
             args.origin + "/?static=1",
             server,
@@ -1444,50 +1493,25 @@ def main():
         print("Server is ready.")
 
         builder = StaticBuilder(
-            args.origin
+            args.origin,
+            partial=bool(pages),
         )
 
         if not pages:
             builder.run()
 
         else:
-            # builder.run() clears the output directory first and
-            # rewrites every stylesheet in it, so a partial build
-            # goes through the same path and the untouched files
-            # are put back afterwards.
-            backup_dir = Path(tempfile.mkdtemp(prefix="static-site-"))
+            # A partial build writes only the pages it renders;
+            # everything else in OUTPUT stays as it is.
+            builder.queue = deque(pages)
 
-            shutil.copytree(
-                OUTPUT,
-                backup_dir / "backup",
-                ignore=shutil.ignore_patterns(".git"),
-            )
+            builder.run()
 
-            try:
-                builder.queue = deque(pages)
-
-                builder.run()
-
-                # Links followed from the requested pages may
-                # re-render others; those count as expected output.
-                expected = {
-                    html_output_path(
-                        public_url
-                    ).relative_to(OUTPUT).as_posix()
-                    for public_url in builder.seen
-                }
-
-                restored = restore_other_files(
-                    output_dir=OUTPUT,
-                    backup_dir=backup_dir / "backup",
-                    expected=expected,
-                )
-
-            finally:
-                shutil.rmtree(backup_dir)
-
+            # Links followed from the requested pages may
+            # re-render others; those are listed here.
             print(
-                f"Restored {len(restored)} unrelated file(s)"
+                "Re-rendered pages: "
+                + ", ".join(sorted(builder.seen))
             )
 
     finally:
@@ -1500,6 +1524,15 @@ def main():
         except subprocess.TimeoutExpired:
             server.kill()
             server.wait()
+
+        if server.stdout:
+            server.stdout.close()
+
+        if sys.exc_info()[0] is not None:
+            # The log tells why pages failed to render.
+            print(f"Server log: {log_path}")
+        else:
+            log_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
