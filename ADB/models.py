@@ -74,6 +74,10 @@ class Meaning(Base):
     order = Column(Integer)
     name = Column(String)
 
+    @hybrid_property
+    def aspect(self):
+        return 'pfv' if self.order==1 else 'ipfv'
+
 
 class Example(Base):
     __tablename__ = 'example'

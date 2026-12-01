@@ -70,7 +70,7 @@ lexeme_meaning_examples = [example for lexeme in lexemes for example in lexeme.e
       <tr>
         <td style="vertical-align: middle;">${lme.lexeme.lexeme}</td>
         <td style="vertical-align: middle;">${lme.lexeme.russian}</td>
-        <td style="vertical-align: middle;">${lme.meaning}</td>
+        <td style="vertical-align: middle;">${lme.meaning}<sub>${lme.meaning.aspect}</sub></td>
         <td style="vertical-align: middle; white-space: nowrap;">
           <%include file="../utils/gloss.mako" args="
             primary_text=lme.example.primary_text,
