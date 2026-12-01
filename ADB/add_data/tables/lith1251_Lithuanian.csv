@@ -1,0 +1,48 @@
+Фрейм,Значение,А-группа,Форма,перф.EP,перф.ES,перф. Q,перф.P,перф.P2,перф.S,перф.MP,перф.EMP,имперф.P,имперф.P2,имперф. MP,имперф.S,Источник,Комментарии
+1468,search,ieškoti,ieškoti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+1672,write,rašyti/parašyti,rašyti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+1672,write,rašyti/parašyti,parašyti,0,1,0,1,0,0,0,0,0,0,0,0,Arkadiev 2011,"между 2009 и 2011 данные расходятся, беру более новые"
+1784,want,norėti,norėti,0,0,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+1411,lie,gulėti,gulėti,0,0,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+879,cough,kosėti/sukosėti,kosėti,0,0,0,0,0,0,1,0,0,0,1,0,Arkadiev 2011
+879,cough,kosėti/sukosėti,sukosėti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+808,drip,lašėti/nulašėti,lašėti,0,0,0,0,0,0,1,0,0,0,1,0,Arkadiev 2011
+808,drip,lašėti/nulašėti,nulašėti,0,0,1,0,0,0,0,0,0,0,1,0,Arkadiev 2011
+1433,hit,mušti,mušti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+719,find,rasti,rasti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+866,win,laimėti,laimėti,0,1,0,0,0,0,0,0,1,0,0,0,Arkadiev 2011
+581,return,grįžti,grįžti,0,1,0,0,0,0,0,0,1,0,0,0,Arkadiev 2011
+1735,tear,plyšti,plyšti,0,1,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+2880,stop,sustoti,sustoti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+1156,unlock,rakinti/atrakinti,rakinti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+1156,unlock,rakinti/atrakinti,atrakinti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011,"в одном куске статьи у конкретно этой формы перевод open, в другом у обоих глаголов перевод unlock, я оставлю unlock чтобы не делать open1 и open2"
+3544,wave once,mostelėti,mostelėti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+142,come home,pareiti,pareiti,0,1,0,0,0,0,0,0,1,0,0,0,Arkadiev 2011
+1156,open,atidaryti,atidaryti,0,1,0,0,0,0,0,0,1,0,0,0,Arkadiev 2011
+0,doze for a while,nusnūsti,nusnūsti,0,0,0,0,0,1,0,0,0,0,0,0,Arkadiev 2011
+1448,hold for a while,palaikyti,palaikyti,0,0,0,0,0,1,0,0,0,0,0,0,Arkadiev 2011
+2248,know,pažinti,pažinti,0,1,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+1536,understand,suprasti,suprasti,0,1,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+1650,watch for a while,pažiūrėti,pažiūrėti,0,1,0,1,0,0,0,0,0,0,0,0,Arkadiev 2011
+2892,make angry,pykdyti,pykdyti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+3544,wave repeatedly,mojuoti,mojuoti,0,0,0,0,0,0,1,0,0,0,1,0,Arkadiev 2011,"с первого взгляда не дериват <ES, -> глагола того же фрейма"
+792,start boiling,užvirti,užvirti,1,0,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+1897,help,padėti,padėti,0,1,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+1444,turn around for a while,pasisukti,pasisukti,0,0,0,1,0,0,0,0,0,0,0,0,Arkadiev 2011
+0,belong,priklausyti,priklausyti,0,0,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+1261,sing,dainuoti/sudainuoti,dainuoti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+1261,sing,dainuoti/sudainuoti,sudainuoti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+1401,drink,gerti/išgerti,gerti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+1401,drink,gerti/išgerti,išgerti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+681,destroy,griauti/nugriauti,griauti,0,0,0,1,0,0,0,0,1,0,0,0,Arkadiev 2011
+681,destroy,griauti/nugriauti,nugriauti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+1408,hear,girdėti/išgirdėti,girdėti,0,0,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+1408,hear,girdėti/išgirdėti,išgirdėti,0,1,0,0,0,0,0,0,0,0,0,0,Arkadiev 2011
+1387,arrive,atskrįsti,atskrįsti,0,1,0,0,0,0,0,0,1,0,0,0,Arkadiev 2011
+1494,die,mirti,mirti,0,1,0,0,0,0,0,0,1,0,0,0,Arkadiev 2011
+1117,"like, be fond of",patitki,patitki,0,1,0,0,0,1,0,0,0,0,0,1,Arkadiev 2011
+1456,бросить,mesti,mesti,0,1,0,0,0,0,0,0,0,0,0,0,Аркадьев 2009
+1441,лететь,skristi,skristi,0,0,0,1,0,0,0,0,1,0,0,0,Аркадьев 2009
+1590,ждать,laukti,laukti,0,0,0,0,0,1,0,0,0,0,0,1,Аркадьев 2009
+578,целовать,bučiuoti,bučiuoti,0,0,0,0,0,0,1,0,0,0,1,0,Аркадьев 2009
+2890,погулять,pavaikščoti,pavaikščoti,0,0,0,1,0,0,0,0,0,0,0,0,Аркадьев 2009,"указано, что он единственный в классе, что противоречит 2011 (там указан другой глагол этого класса, и тоже указано что он единственный в классе("

@@ -85,14 +85,6 @@ groups = [group for group in frame_groups if language is not None and group.vari
           <span class="frame-map-legend-count">${item['language_count']}</span>
         </label>
       % endfor
-      % if frame_map_data['has_unique']:
-        <div class="frame-map-legend-row frame-map-legend-row-fixed">
-          <span class="frame-map-legend-control-spacer"></span>
-          <span class="frame-map-legend-swatch"
-                style="background-color: var(--frame-map-unique, ${frame_map_data['unique_color']});"></span>
-          <span class="frame-map-legend-label">unique</span>
-        </div>
-      % endif
       % if frame_map_data['has_no_data']:
         <div class="frame-map-legend-row frame-map-legend-row-fixed">
           <span class="frame-map-legend-control-spacer"></span>

@@ -40,5 +40,12 @@ nosetests.xml
 .idea
 
 venv
-.DS_store
+.venv
+.DS_Store
+.pytest_cache
+.Rhistory
 .vscode
+
+/backups/
+/rebuild-*/
+/ADB/*.zip

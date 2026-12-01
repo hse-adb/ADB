@@ -48,29 +48,29 @@ def format_group_meanings(group_meanings):
     if not group_meanings:
         return EMPTY_VALUE
 
-    return "<br>".join(
-        format_meanings(meanings.values())
-        for meanings in sorted(
-            group_meanings,
-            key=lambda item: group_sort_key(item.values()),
-        )
-    )
+    values = []
+    for meanings in sorted(
+        group_meanings,
+        key=lambda item: group_sort_key(item.values()),
+    ):
+        value = format_meanings(meanings.values())
+        if value not in values:
+            values.append(value)
+    return "<br>".join(values)
 
 
 def language_description(language):
-    iso_code = getattr(language, 'iso639p3code', None)
-    iso_code = (iso_code or '').strip().lower()
-    if not iso_code:
-        return ''
-
-    path = Path(ADB.__file__).parent.joinpath(
-        'data',
-        'descriptions',
-        '{}.txt'.format(iso_code),
-    )
-    if not path.exists():
-        return ''
-    return path.read_text(encoding='utf-8').strip()
+    directory = Path(ADB.__file__).parent / 'data' / 'descriptions'
+    for attribute in ('glottocode', 'iso639p3code'):
+        code = (getattr(language, attribute, None) or '').strip().lower()
+        if code and Path(code).name == code:
+            paths = sorted(directory.glob(f'{code}_*.txt'))
+            if not paths:
+                path = directory / f'{code}.txt'
+                paths = [path] if path.is_file() else []
+            if paths:
+                return paths[0].read_text(encoding='utf-8').strip()
+    return ''
 
 
 def language_external_links(language):

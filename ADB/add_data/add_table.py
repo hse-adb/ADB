@@ -47,6 +47,11 @@ def is_glottocode(value: str) -> bool:
     return bool(re.fullmatch(r'[a-z0-9]{8}', value or ''))
 
 
+def table_glottocode(table: str | Path) -> str:
+    match = re.match(r'^([a-z0-9]{8})(?:_|$)', Path(table).stem)
+    return match.group(1) if match else ''
+
+
 def load_language_ids():
     language_ids = {}
     duplicate_language_ids = {}
@@ -491,7 +496,7 @@ def append_language_from_glottolog(glottocode: str, opener=None) -> bool:
 def ensure_languages_for_tables(tables, opener=None):
     added = []
     for table in sorted(tables):
-        glottocode = Path(table).stem
+        glottocode = table_glottocode(table)
         if not is_glottocode(glottocode):
             continue
         try:
@@ -512,7 +517,7 @@ def load_existing_groups():
         frame_id = int(line[2])
         term = line[3].strip()
         if term:
-            existing_groups[(language_id, term)] = (group_id, frame_id)
+            existing_groups[(language_id, frame_id, term)] = (group_id, frame_id)
     return existing_groups
 
 
@@ -543,7 +548,11 @@ def get_table_language_id(
     language_ids: dict[str, int],
     duplicate_language_ids: dict[str, list[int]] | None = None,
 ) -> int:
-    glottocode = Path(table).stem
+    glottocode = table_glottocode(table)
+    if not glottocode:
+        raise ValueError(
+            f'Имя файла {Path(table).name} должно начинаться с Glottocode'
+        )
     duplicate_language_ids = duplicate_language_ids or {}
     if glottocode in duplicate_language_ids:
         language_ids_list = ', '.join(map(str, duplicate_language_ids[glottocode]))
@@ -629,7 +638,17 @@ def get_column_ids(header: list[str], table: str):
 
 
 def normalize_column_name(column: str) -> str:
-    return re.sub(r'\s*\.\s*', '.', column.strip())
+    stripped = column.strip()
+    compact = re.sub(r'\s+', '', stripped)
+    actionality_columns = {
+        'перф.EP', 'перф.EMP', 'перф.ES', 'перф.Q',
+        'перф.P', 'перф.P2', 'перф.MP', 'перф.S',
+        'имперф.P', 'имперф.P2', 'имперф.MP', 'имперф.S',
+    }
+    if compact in actionality_columns:
+        return compact
+    normalized = re.sub(r'\s*\.\s*', '.', stripped)
+    return 'А-группа' if normalized == 'A-группа' else normalized
 
 
 def get_row_term(row: list[str], columns: dict) -> str:
@@ -659,7 +678,7 @@ def get_or_create_frame_id(state: dict, frame: str, concepticon_ids: list[int]) 
 
 
 def get_or_create_group_id(state: dict, frame_id: int, term: str, language_id: int) -> int:
-    group_key = (language_id, term)
+    group_key = (language_id, frame_id, term)
     if group_key in state['existing_groups']:
         return state['existing_groups'][group_key][0]
     if group_key not in state['groups']:
@@ -708,10 +727,10 @@ def write_frames_concepticon(frames_concepticon: dict[int, int], concepts: dict[
             writer.writerow([frame_id, concepticon_id, concepts[concepticon_id]])
 
 
-def append_groups(groups: dict[tuple[int, str], tuple[int, int]]):
+def append_groups(groups: dict[tuple[int, int, str], tuple[int, int]]):
     with open(data_path('groups.csv'), 'a', encoding='utf-8', newline='') as f:
         writer = csv.writer(f)
-        for (language_id, term), (group_id, frame_id) in groups.items():
+        for (language_id, _, term), (group_id, frame_id) in groups.items():
             if not term:
                 continue
             writer.writerow([group_id, language_id, frame_id, term])
@@ -744,8 +763,9 @@ def add_language(table: str, language_id: int):
         return False
 
     for row in data[1:]:
-        frame_value = row[columns['frame']]
-        if not frame_value or frame_value == '0':
+        row = row + [''] * max(0, len(data[0]) - len(row))
+        frame_value = row[columns['frame']].strip()
+        if not frame_value or frame_value in {'0', '-'}:
             continue
         term = get_row_term(row, columns)
         if not term:
