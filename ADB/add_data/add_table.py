@@ -11,9 +11,15 @@ from urllib.request import Request, urlopen
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR.parent / 'data'
 TABLES_DIR = BASE_DIR / 'tables'
+EXAMPLE_TABLES_DIR = BASE_DIR / 'example_tables'
 GLOTTOLOG_LANGUAGE_URL = 'https://glottolog.org/resource/languoid/id/{}.json'
 GLOTTOLOG_LANGUAGE_PAGE_URL = 'https://glottolog.org/resource/languoid/id/{}'
 WALS_BASE_URL = 'https://wals.info'
+ACTIONALITY_MEANINGS = [
+    'перф.EP', 'перф.EMP', 'перф.ES', 'перф.Q',
+    'перф.P', 'перф.P2', 'перф.MP', 'перф.S',
+    'имперф.P', 'имперф.P2', 'имперф.MP', 'имперф.S',
+]
 LANGUAGE_COLUMNS = [
     'language_id',
     'Name',
@@ -27,6 +33,12 @@ LANGUAGE_COLUMNS = [
     'Glottolog_links',
     'WALS_info',
 ]
+
+with open(DATA_DIR / "metadata.json", encoding="utf8") as f:
+    COLUMN_NAMES = {
+        table["url"].removesuffix(".csv"): [column["name"] for column in table["tableSchema"]["columns"]]
+        for table in json.load(f)["tables"]
+    }
 
 
 def data_path(filename: str) -> Path:
@@ -598,6 +610,7 @@ def load_state():
         'existing_lexemes': load_existing_lexemes(),
         'existing_lexeme_meanings': load_existing_lexeme_meanings(),
         'groups': {},
+        'internal_to_global_id': {},
         'lexemes': [],
         'lexeme_meaning': [],
         'next_frame_id': max(frame_ids, default=0) + 1,
@@ -611,10 +624,6 @@ def get_column_ids(header: list[str], table: str):
         normalize_column_name(column): index
         for index, column in enumerate(header)
     }
-    meanings = [
-        'перф.EP', 'перф.EMP', 'перф.ES', 'перф.Q', 'перф.P', 'перф.P2', 'перф.MP', 'перф.S',
-        'имперф.P', 'имперф.P2', 'имперф.MP', 'имперф.S',
-    ]
     required_columns = ['Фрейм', 'Значение', 'Форма']
     missing_columns = [column for column in required_columns if column not in normalized_header]
     if missing_columns:
@@ -625,13 +634,14 @@ def get_column_ids(header: list[str], table: str):
         return None
 
     return {
+        'internal_id': normalized_header.get('ID'),
         'frame': normalized_header['Фрейм'],
         'russian': normalized_header['Значение'],
         'term': normalized_header.get('А-группа'),
         'lexeme': normalized_header['Форма'],
         'meanings': [
             (meaning_id, normalized_header[meaning])
-            for meaning_id, meaning in enumerate(meanings)
+            for meaning_id, meaning in enumerate(ACTIONALITY_MEANINGS)
             if meaning in normalized_header
         ],
     }
@@ -640,12 +650,7 @@ def get_column_ids(header: list[str], table: str):
 def normalize_column_name(column: str) -> str:
     stripped = column.strip()
     compact = re.sub(r'\s+', '', stripped)
-    actionality_columns = {
-        'перф.EP', 'перф.EMP', 'перф.ES', 'перф.Q',
-        'перф.P', 'перф.P2', 'перф.MP', 'перф.S',
-        'имперф.P', 'имперф.P2', 'имперф.MP', 'имперф.S',
-    }
-    if compact in actionality_columns:
+    if compact in ACTIONALITY_MEANINGS:
         return compact
     normalized = re.sub(r'\s*\.\s*', '.', stripped)
     return 'А-группа' if normalized == 'A-группа' else normalized
@@ -689,6 +694,7 @@ def get_or_create_group_id(state: dict, frame_id: int, term: str, language_id: i
 
 
 def append_lexeme(state: dict, row: list[str], columns: dict, group_id: int):
+    internal_id = None if columns['internal_id'] is None else int(row[columns['internal_id']])
     lexeme = row[columns['lexeme']].strip()
     russian = row[columns['russian']].strip()
     lexeme_key = (group_id, lexeme, russian)
@@ -701,6 +707,8 @@ def append_lexeme(state: dict, row: list[str], columns: dict, group_id: int):
         state['existing_lexemes'][lexeme_key] = lexeme_id
         state['next_lexeme_id'] += 1
         created = True
+    if internal_id is not None:
+        state['internal_to_global_id'][internal_id] = lexeme_id
 
     for meaning_id, column_id in columns['meanings']:
         lexeme_meaning_key = (lexeme_id, meaning_id)
@@ -750,17 +758,48 @@ def append_lexeme_meaning(lexeme_meaning: list[tuple[int, int]]):
             writer.writerow([lexeme_id, meaning_id])
 
 
+def write_examples(examples: list[dict[str, str|int|None]]):
+    """
+    Формат словаря:
+    - language_id: int
+    - lexeme_id: int
+    - meaning_id: int
+    - primary_text: str
+    - analyzed_word: str
+    - gloss: str
+    - position: str
+    - translated_text: str
+    - meta_language_id: str
+    - lgr_conformance: str
+    - grammaticality_judgement: str
+    """
+    examples = [{"example_id": i} | e for i, e in enumerate(examples, start=1)]
+    file_kwargs = {"mode": "wt", "encoding": "utf-8", "newline": ""}
+    csv_kwargs = {"extrasaction": "ignore", "lineterminator": "\n"}
+    with open(data_path('examples.csv'), **file_kwargs) as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMN_NAMES["examples"], **csv_kwargs)
+        writer.writeheader()
+        writer.writerows(examples)
+    with open(data_path('lexeme_meaning_example.csv'), **file_kwargs) as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMN_NAMES["lexeme_meaning_example"], **csv_kwargs)
+        writer.writeheader()
+        writer.writerows(examples)
+
+
 def add_language(table: str, language_id: int):
+    """
+    Возвращает словарь state со всеми данными по языку
+    """
     data = read_csv_rows(table)
     if not data:
         print(f'Пропускаю {table}, так как таблица пуста')
-        return False
+        return None
 
     concepts = load_concepts()
     state = load_state()
     columns = get_column_ids(data[0], table)
     if columns is None:
-        return False
+        return None
 
     for row in data[1:]:
         row = row + [''] * max(0, len(data[0]) - len(row))
@@ -782,6 +821,57 @@ def add_language(table: str, language_id: int):
     append_lexemes(state['lexemes'])
     append_lexeme_meaning(state['lexeme_meaning'])
 
+    return state
+
+
+def row_to_pos(row: list):
+    vals: list[str] = []
+    for i, val in enumerate(row):
+        if val.strip() != "1":
+            continue
+        if not vals or (vals[-1] != i-1 and (isinstance(vals[-1], int) or vals[-1][-1] != i-1)):
+            vals.append(i)
+        elif isinstance(vals[-1], int):
+            vals[-1] = [vals[-1], i+1]
+        else:
+            vals[-1][-1] = i+1
+    vals = [(str(v) if isinstance(v, int) else ":".join(v)) for v in vals]
+    return vals
+
+
+def add_examples(table: str, language_id: int, internal_to_global_ids: dict[int, dict[int, int]]):
+    data = read_csv_rows(table)
+    if not data:
+        print(f'Пропускаю {table} (примеры), так как таблица пуста')
+        return False
+
+    examples: list[dict[str]] = []
+    error_prefix = ""
+    cur_example = None
+    for row in data[1:]:
+        if row[0]:
+            cur_example = {"language_id": language_id, "lexeme_id": internal_to_global_ids[int(row[0])]}
+            examples.append(cur_example)
+            error_prefix = f"Язык {language_id}, пример №{len(examples)}: "
+        match row[1].strip():
+            case 'Интерпретация':
+                try: cur_example["meaning_id"] = ACTIONALITY_MEANINGS.index(row[2].strip())
+                except ValueError: raise ValueError(error_prefix + f"Неизвестное А-значение '{row[2].strip()}'")
+            case 'Суждение':
+                val = row[2].strip()
+                if val not in ("Ok", "*"):
+                    print(error_prefix + f"Неизвестное суждение '{val}'. Пропускаю")
+                    continue
+                cur_example["grammaticality_judgement"] = val
+            case 'Пример': cur_example["primary_text"] = row[2].strip()
+            case 'Токенизация': cur_example["analyzed_word"] = "\t".join(row[2:]).strip()
+            case 'Глоссы': cur_example["gloss"] = "\t".join(row[2:]).strip()
+            case 'Выделение': cur_example["position"] = ";".join(row_to_pos(row[2:]))
+            case 'Перевод': cur_example["translated_text"] = row[2].strip()
+            case _: raise ValueError(error_prefix + f"Неизвестное поле '{row[1].strip()}'")
+
+    return [e for e in examples if 'grammaticality_judgement' in e]
+
 
 def main():
     added_languages = ensure_languages_for_tables(TABLES_DIR.glob('*.csv'))
@@ -789,6 +879,8 @@ def main():
         print(f'Добавлен язык из Glottolog: {glottocode}')
 
     language_ids, duplicate_language_ids = load_language_ids()
+
+    internal_to_global_ids: dict[int, dict[int, int]] = {}
 
     for table in sorted(TABLES_DIR.glob('*.csv')):
         try:
@@ -800,7 +892,24 @@ def main():
         except ValueError as error:
             print(f'Пропускаю {table}: {error}')
             continue
-        add_language(str(table), language_id)
+        state = add_language(str(table), language_id)
+        internal_to_global_ids[language_id] = state["internal_to_global_id"]
+
+    examples: list[dict[str, str|int|None]] = []
+
+    for table in sorted(EXAMPLE_TABLES_DIR.glob('*.csv')):
+        try:
+            language_id = get_table_language_id(
+                str(table),
+                language_ids,
+                duplicate_language_ids,
+            )
+        except ValueError as error:
+            print(f'Пропускаю {table} (примеры): {error}')
+            continue
+        examples += add_examples(str(table), language_id, internal_to_global_ids[language_id])
+
+    write_examples(examples)
 
 
 if __name__ == '__main__':

@@ -22,21 +22,21 @@ GENERATED_FILES = (
     'lexemes.csv', 'lexeme_meaning.csv', 'examples.csv',
     'lexeme_meaning_example.csv',
 )
-EMPTY_HEADERS = {
-    'frames.csv': ['frame_id', 'frame'],
-    'frames_concepticon.csv': ['frame_id', 'concepticon_id', 'concepticon'],
-    'groups.csv': ['group_id', 'language_id', 'frame_id', 'term'],
-    'lexemes.csv': ['lexeme_id', 'group_id', 'lexeme', 'russian'],
-    'lexeme_meaning.csv': ['lexeme_id', 'meaning_id'],
-    'examples.csv': [
-        'example_id', 'language_id', 'primary_text', 'analyzed_word', 'gloss',
-        'translated_text', 'meta_language_id', 'lgr_conformance',
-        'grammaticality_judgement',
-    ],
-    'lexeme_meaning_example.csv': [
-        'lexeme_id', 'meaning_id', 'example_id', 'position',
-    ],
-}
+# EMPTY_HEADERS = {
+#     'frames.csv': ['frame_id', 'frame'],
+#     'frames_concepticon.csv': ['frame_id', 'concepticon_id', 'concepticon'],
+#     'groups.csv': ['group_id', 'language_id', 'frame_id', 'term'],
+#     'lexemes.csv': ['lexeme_id', 'group_id', 'lexeme', 'russian'],
+#     'lexeme_meaning.csv': ['lexeme_id', 'meaning_id'],
+#     'examples.csv': [
+#         'example_id', 'language_id', 'primary_text', 'analyzed_word', 'gloss',
+#         'translated_text', 'meta_language_id', 'lgr_conformance',
+#         'grammaticality_judgement',
+#     ],
+#     'lexeme_meaning_example.csv': [
+#         'lexeme_id', 'meaning_id', 'example_id', 'position',
+#     ],
+# }
 
 
 def write_csv(path, rows):
@@ -80,8 +80,9 @@ def prepare_empty_data(destination, tables):
     destination.mkdir()
     shutil.copy2(DATA_DIR / 'metadata.json', destination / 'metadata.json')
     shutil.copy2(DATA_DIR / 'meanings.csv', destination / 'meanings.csv')
-    for filename, header in EMPTY_HEADERS.items():
-        write_csv(destination / filename, [header])
+    for filename, header in add_table.COLUMN_NAMES.items():
+        if filename == "languages": continue
+        write_csv(destination / (filename + ".csv"), [header])
     rows = [add_table.LANGUAGE_COLUMNS]
     added_codes = set()
     for table in tables:
@@ -107,7 +108,7 @@ def populate_data(destination, tables):
                 language_id = add_table.get_table_language_id(
                     table, language_ids, duplicates,
                 )
-                if add_table.add_language(str(table), language_id) is not False:
+                if add_table.add_language(str(table), language_id) is not None:
                     imported += 1
             except (OSError, ValueError, KeyError, IndexError) as error:
                 print(f'Пропускаю {Path(table).name}: {error}')
@@ -196,7 +197,7 @@ def add_one(table):
             language_id = add_table.get_table_language_id(
                 table, language_ids, duplicates,
             )
-            if add_table.add_language(str(table), language_id) is False:
+            if add_table.add_language(str(table), language_id) is None:
                 raise RuntimeError(f'Не удалось добавить {table.name}')
         finally:
             add_table.DATA_DIR = original_data_dir
