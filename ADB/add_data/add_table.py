@@ -783,7 +783,7 @@ def write_examples(examples: list[dict[str, str|int|None]]):
     with open(data_path('lexeme_meaning_example.csv'), **file_kwargs) as f:
         writer = csv.DictWriter(f, fieldnames=COLUMN_NAMES["lexeme_meaning_example"], **csv_kwargs)
         writer.writeheader()
-        writer.writerows(examples)
+        writer.writerows([e for e in examples if all((n in e) for n in COLUMN_NAMES["lexeme_meaning_example"])])
 
 
 def add_language(table: str, language_id: int):
@@ -804,7 +804,7 @@ def add_language(table: str, language_id: int):
     for row in data[1:]:
         row = row + [''] * max(0, len(data[0]) - len(row))
         frame_value = row[columns['frame']].strip()
-        if not frame_value or frame_value in {'0', '-'}:
+        if not frame_value or frame_value in {'0', '-'}: # TODO: Обрабатывать нули (лексемы всё же должны добавляться)
             continue
         term = get_row_term(row, columns)
         if not term:
@@ -826,16 +826,16 @@ def add_language(table: str, language_id: int):
 
 def row_to_pos(row: list):
     vals: list[str] = []
-    for i, val in enumerate(row):
+    for i, val in enumerate(row, start=1):
         if val.strip() != "1":
             continue
         if not vals or (vals[-1] != i-1 and (isinstance(vals[-1], int) or vals[-1][-1] != i-1)):
             vals.append(i)
         elif isinstance(vals[-1], int):
-            vals[-1] = [vals[-1], i+1]
+            vals[-1] = [vals[-1], i]
         else:
-            vals[-1][-1] = i+1
-    vals = [(str(v) if isinstance(v, int) else ":".join(v)) for v in vals]
+            vals[-1][-1] = i
+    vals = [(str(v) if isinstance(v, int) else f"{v[0]}:{v[1]}") for v in vals]
     return vals
 
 
@@ -850,13 +850,18 @@ def add_examples(table: str, language_id: int, internal_to_global_ids: dict[int,
     cur_example = None
     for row in data[1:]:
         if row[0]:
-            cur_example = {"language_id": language_id, "lexeme_id": internal_to_global_ids[int(row[0])]}
+            cur_example = {"language_id": language_id}
             examples.append(cur_example)
             error_prefix = f"Язык {language_id}, пример №{len(examples)}: "
+            internal_id = int(row[0])
+            if internal_id not in internal_to_global_ids:
+                print(error_prefix + f"нет лексемы с ID {internal_id}. Пример не будет отображаться на сайте")
+            else: cur_example["lexeme_id"] = internal_to_global_ids[internal_id]
         match row[1].strip():
             case 'Интерпретация':
                 try: cur_example["meaning_id"] = ACTIONALITY_MEANINGS.index(row[2].strip())
-                except ValueError: raise ValueError(error_prefix + f"Неизвестное А-значение '{row[2].strip()}'")
+                except ValueError:
+                    print(error_prefix + f"Неизвестное А-значение '{row[2].strip()}'. Пример не будет отображаться на сайте")
             case 'Суждение':
                 val = row[2].strip()
                 if val not in ("Ok", "*"):
