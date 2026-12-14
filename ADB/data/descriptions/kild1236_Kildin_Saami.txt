@@ -1,0 +1,36 @@
+This description is written by Maria Kosheleva and is based on original fieldwork by members of the Kildin Saami field project at the HSE University (Moscow). The data were collected by Ilya Egorov, Elizaveta Goroshnikova, Maria Kosheleva, Stiopa Mikhailov, Vsevolod Potseluev and Sofya Rachinskaya. 
+
+The main perfective form is the Past Tense and the main imperfective form is the Non-Past Tense. Both are synthetic forms which are expressed cumulatively with subject agreement. Neither form is aspectually marked and both can therefore have either perfective or imperfective aspectual viewpoint. Iterative and habitual interpretations are also available for both of these forms. Only episodic perfective uses were considered for the Past and only episodic present imperfective uses were considered for the Non-Past.
+
+<EXAMPLES>
+
+Kildin Saami has a mixed aspect system. Within one verb (with or without derivations), the combination of ES and P interpretations is widely attested, while the combination of ES and S interpretations is quite marginal and the combination of EP and P interpretations is not attested at all. At the same time, there are derivations which add actional interpretations to the base verbs and thus form actional groups with them (the choice of one of the suffixes in some cases is lexically specific):
+
+1) -s- and -l-
+
+Derivatives with the suffixes -s- and -l-, formed from stative verbs, can give the ES interpretation. With multiplicative processes, the suffixes -s- and -l- can have the meaning of a quantum of a multiplicative process (Q). Derivatives with the suffixes -l-, formed from verbs of motion, can have the EP interpretation. Derivatives formed from other processual verbs are never included in an actional group because they can only yield attenuative interpretations (brevity of the process, rapid achievement of the telos, transition to a short‑term state). 
+
+<EXAMPLES>
+
+2) -n- and -sell-
+
+Derivatives with the -sell- suffix form prior processes from statives (‘to learn’ < ‘to be able’) and processes (‘to be going to go’ < ‘to go’). This interpretation is also available to derivatives with the suffix -n-. However, it forms preceding processes mainly from verbs that originally have only the ES interpretation, i.e., this suffix has a narrower range of functions than the similar suffix -sell-.
+
+<EXAMPLES>
+
+3) -j-
+
+Derivatives with the suffix -j- have the most diverse range of interpretations. They can have the EP (‘to start boiling’), ES (‘to remain’) and Q (‘to spit’) interpretations. In other cases, derivatives with -j- have an anticausative interpretation. Anticausative derivatives do not form part of actional groups, as they differ from the original verb not only in their actional interpretation but also in the number of arguments.
+
+<EXAMPLES>
+
+4) -luvv- and -tuvv-
+
+Derivatives with -tuvv- and -luvv- give the ES interpretation, but they are very rare.
+ 
+<EXAMPLES>
+
+All the actional derivatives have either only telic or only atelic interpretations: derivatives with -n- and -sell- have only processual atelic interpretations, while derivatives with -s-, -j-, -l-, -luvv-, and -tuvv- have only telic interpretations. At the same time, all derivatives with atelic interpretations have the corresponding interpretation in both the perfective and the imperfective form. Derivatives with telic interpretations have these interpretations only in the perfective form, which is due to the fact that telic interpretations are impossible with the imperfective aspectual viewpoint.
+
+The resulting actional characteristic of an actional group is obtained by summing up the interpretations of all the members of this group: all perfective interpretations of all the members of the group are included in the set of perfective interpretations (before the comma), and all imperfective interpretations are included in the set of imperfective interpretations (after the comma).
+

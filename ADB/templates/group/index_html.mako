@@ -1,4 +1,4 @@
-<%inherit file="../app.mako"/>
+<%inherit file="../ADB.mako"/>
 
 <%block name="title">Groups</%block>
 

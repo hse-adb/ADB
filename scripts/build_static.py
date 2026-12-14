@@ -548,7 +548,7 @@ def resolve_site_url(
     """
     page_url = urljoin(
         origin.rstrip("/") + "/",
-        public_path.lstrip("/"),
+        public_path.rstrip("/").lstrip("/") + "/",
     )
 
     return urljoin(

@@ -46,6 +46,10 @@ def write_csv(path, rows):
 
 def cached_language_row(table, language_id):
     code = add_table.table_glottocode(table)
+    for existing in add_table.read_language_rows():
+        if existing.get('Glottocode') == code:
+            existing['language_id'] = str(language_id)
+            return [existing.get(column, '') for column in add_table.LANGUAGE_COLUMNS]
     cache_path = CACHE_DIR / f'{code}.json'
     links_path = CACHE_DIR / f'{code}.links.json'
     if cache_path.exists():
@@ -93,12 +97,13 @@ def prepare_empty_data(destination, tables):
             rows.append(cached_language_row(table, len(rows)))
             added_codes.add(code)
         except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
-            print(f'Пропускаю язык {code}: {error}')
+            raise RuntimeError(f'Не удалось подготовить язык {code}: {error}') from error
     write_csv(destination / 'languages.csv', rows)
 
 
 def populate_data(destination, tables):
     imported = 0
+    internal_to_global_ids = {}
     original_data_dir = add_table.DATA_DIR
     try:
         add_table.DATA_DIR = destination
@@ -108,10 +113,20 @@ def populate_data(destination, tables):
                 language_id = add_table.get_table_language_id(
                     table, language_ids, duplicates,
                 )
-                if add_table.add_language(str(table), language_id) is not None:
-                    imported += 1
+                state = add_table.add_language(str(table), language_id)
+                if state is None:
+                    raise RuntimeError(f'Не удалось импортировать {Path(table).name}')
+                internal_to_global_ids[language_id] = state['internal_to_global_id']
+                imported += 1
             except (OSError, ValueError, KeyError, IndexError) as error:
-                print(f'Пропускаю {Path(table).name}: {error}')
+                raise RuntimeError(f'Не удалось импортировать {Path(table).name}: {error}') from error
+        examples = []
+        for table in sorted(add_table.EXAMPLE_TABLES_DIR.glob('*.csv')):
+            language_id = add_table.get_table_language_id(table, language_ids, duplicates)
+            examples.extend(add_table.add_examples(
+                str(table), language_id, internal_to_global_ids[language_id],
+            ) or [])
+        add_table.write_examples(examples)
     finally:
         add_table.DATA_DIR = original_data_dir
     return imported

@@ -1,4 +1,4 @@
-<%inherit file="../app.mako"/>
+<%inherit file="../ADB.mako"/>
 <%! active_menu_item = "frames" %>
 
 <%block name="title">Frames</%block>

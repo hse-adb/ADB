@@ -147,6 +147,16 @@
   width: 31.6239316239%;
 }
 
+.language-description {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.language-description p {
+  text-indent: 2em;
+  white-space: pre-line;
+}
+
 .language-wals-breadcrumb {
   margin-bottom: 18px;
 }

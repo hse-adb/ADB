@@ -1,12 +1,13 @@
-<%inherit file="../app.mako"/>
+<%inherit file="../ADB.mako"/>
 <%! active_menu_item = "languages" %>
 
 <%block name="title">${ctx.name}</%block>
 <%block name="head">
-  <link href="${req.static_url('ADB:static/project.css', _query={'v': 'language-sidebar-v1'})}" rel="stylesheet">
+  <link href="${req.static_url('ADB:static/project.css', _query={'v': 'language-description-v2'})}" rel="stylesheet">
 </%block>
 
 <%
+import re
 from clld.web.maps import LanguageMap
 from ADB import models
 from ADB.helpers import (
@@ -130,7 +131,11 @@ dt = req.get_datatable('groups', models.Group, variety=ctx)
 % endif
 
 % if description_text:
-  <div style="white-space: pre-wrap;">${description_text}</div>
+  <div class="language-description">
+    % for paragraph in re.split(r'\n\s*\n', description_text):
+      <p>${paragraph.strip()}</p>
+    % endfor
+  </div>
 % endif
 
 <div style="clear: both;"></div>

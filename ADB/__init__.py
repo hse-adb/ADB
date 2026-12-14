@@ -16,6 +16,18 @@ def main(global_config, **settings):
     config = Configurator(settings=settings)
     config.include('clld.web.app')
     config.include('ADB.datatables')
+    config.add_route('methodology', '/methodology/')
+    config.add_view(
+        lambda request: {},
+        route_name='methodology',
+        renderer='methodology.mako',
+    )
+    config.add_route('methodology_no_slash', '/methodology')
+    config.add_view(
+        lambda request: {},
+        route_name='methodology_no_slash',
+        renderer='methodology.mako',
+    )
 
     # Inlined map data, so that the pages built for the static site do
     # not depend on the server that rendered them.

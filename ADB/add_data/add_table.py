@@ -46,8 +46,11 @@ def data_path(filename: str) -> Path:
 
 
 def read_csv_rows(path: str | Path):
-    with open(path, 'rt', encoding='utf-8') as f:
-        return list(csv.reader(f))
+    with open(path, 'rt', encoding='utf-8-sig', newline='') as stream:
+        header = stream.readline()
+        stream.seek(0)
+        delimiter = ';' if header.count(';') > header.count(',') else ','
+        return list(csv.reader(stream, delimiter=delimiter))
 
 
 def read_language_rows():
@@ -719,6 +722,24 @@ def append_lexeme(state: dict, row: list[str], columns: dict, group_id: int):
     return created
 
 
+def normalize_group_meanings(rows: list[list[str]], columns: dict):
+    meaning_columns = dict(columns['meanings'])
+    active_meanings = {
+        meaning_id
+        for meaning_id, column_id in columns['meanings']
+        if any(row[column_id] == '1' for row in rows)
+    }
+    if 6 not in active_meanings:
+        return
+    for source_id, target_id in ((2, 3), (0, 1)):
+        if source_id not in active_meanings or target_id in active_meanings:
+            continue
+        for row in rows:
+            if row[meaning_columns[source_id]] == '1':
+                row[meaning_columns[source_id]] = '0'
+                row[meaning_columns[target_id]] = '1'
+
+
 def write_frames(frames: dict[str, int]):
     with open(data_path('frames.csv'), 'wt', encoding='utf-8', newline='') as f:
         writer = csv.writer(f)
@@ -797,10 +818,15 @@ def add_language(table: str, language_id: int):
 
     concepts = load_concepts()
     state = load_state()
+    normalized_header = {normalize_column_name(column) for column in data[0]}
+    for column in ('перф.Q', 'перф.EMP'):
+        if column not in normalized_header:
+            data[0].append(column)
     columns = get_column_ids(data[0], table)
     if columns is None:
         return None
 
+    group_rows = {}
     for row in data[1:]:
         row = row + [''] * max(0, len(data[0]) - len(row))
         frame_value = row[columns['frame']].strip()
@@ -813,7 +839,12 @@ def add_language(table: str, language_id: int):
         frame = concepts[concepticon_ids[0]]
         frame_id = get_or_create_frame_id(state, frame, concepticon_ids)
         group_id = get_or_create_group_id(state, frame_id, term, language_id)
-        append_lexeme(state, row, columns, group_id)
+        group_rows.setdefault(group_id, []).append(row)
+
+    for group_id, rows in group_rows.items():
+        normalize_group_meanings(rows, columns)
+        for row in rows:
+            append_lexeme(state, row, columns, group_id)
 
     write_frames(state['frames'])
     write_frames_concepticon(state['frames_concepticon'], concepts)
