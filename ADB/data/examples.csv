@@ -1,3 +1,182 @@
 example_id,language_id,primary_text,analyzed_word,gloss,translated_text,meta_language_id,lgr_conformance,grammaticality_judgement
-1,22,vas'a kok kečӛštӛ jangə̑len.,vas'a	kok	kečӛ-štӛ	jangə̑l-en,Вася	два	день-IN	уставать-PRET,Вася за два дня устал.,,,Ok
-2,22,vas'a kok kečӛ jangə̑len.,vas'a	kok	kečӛ	jangə̑l-en,Вася	два	день	уставать-PRET,Вася два дня уставал.,,,*
+1,14,babaz'ə pid'əs' l'ɛm kaftə časсtə.,baba-z'ə	pid'ə-s'	l'ɛm	kaftə	časсtə,бабушка-1SG.POSS.SG	варить-PST.3[SG]	суп	два	час.EL,Бабушка сварила суп за два часа,,,Ok
+2,14,"məz'ardə mon suvan', babaz'ə pid'əs' l'ɛm.","məz'ardə	mon	suva-n',	baba-z'ə	pid'ə-s'	l'ɛm",когда	я	войти-PST.1SG	бабушка-1SG.POSS.SG	варить-PST.3[SG]	суп,Бабушка сварила суп за два часа,,,Ok
+3,14,vas'ɛ t'ɛjs' mastər kaftə časсtə.,vas'ɛ	t'ɛj-s'	mastər	kaftə	časсtə,Вася	подметать-PST.3[SG]	пол	два	час.EL,Вася подмел пол за два часа,,,Ok
+4,14,vas'ɛ t'ɛjs' mastər kaftə častt.,vas'ɛ	t'ɛj-s'	mastər	kaftə	čast-t,Вася	подметать-PST.3[SG]	пол	два	час-PL,Вася подметал пол два часа,,,Ok
+5,14,vas'ɛ t'ɛji mastər.,vas'ɛ	t'ɛj-i	mastər,Вася	подметать-NPST.3[SG]	пол,{А что делает Вася?} ‘— Вася подметает пол,,,Ok
+6,14,jaku mac'.,jaku	mac',Яков	ложиться.PST.3[SG],Яша лег,,,Ok
+7,14,jaku mac' kemən' minutat.,jaku	mac'	kemən'	minuta-t,Яков	ложиться.PST.3[SG]	десять	минута-PL,Яша укладывался (букв. ложился) десять минут,,,*
+8,14,jaku madənc' kemən' minutat.,jaku	mad-ənc'	kemən'	minuta-t,Яков	ложиться-FREQ.PST.3[SG]	десять	минута-PL,Яша укладывался (букв. ложился) десять минут,,,Ok
+9,14,jaku madi.,jaku	mad-i,Яков	ложиться-NPST.3[SG],{Что делает Яша?} ‘— Яша ложится’.,,,Ok
+10,14,ul'ɛ mus' gr'iba.,ul'ɛ	mu-s'	gr'iba,Ульяна	найти-PST.3[SG]	гриб,Ульяна нашла гриб,,,Ok
+11,14,"məz'ardə son n'i mus' gr'iba, ⟨…⟩.","məz'ardə	son	n'i	mu-s'	gr'iba,	⟨…⟩",когда	он	уже	найти-PST.3[SG]	гриб	⟨…⟩,"Когда она уже находила гриб, …",,,*
+12,14,"vagə, son n'i muj gr'iba.","vagə,	son	n'i	mu-j	gr'iba",вот	он	уже	найти-NPST.3[SG]	гриб,"Смотри, она уже находит гриб!",,,*
+13,14,anfim s'ɛr'ɛc'.,anfim	s'ɛr'ɛc',Анфим	болеть.PST.3[SG],Анфим болел / поболел,,,Ok
+14,14,anfim s'ɛr'ɛc'.,anfim	s'ɛr'ɛc',Анфим	болеть.PST.3[SG],Анфим заболел,,,*
+15,14,anfim s'ɛr'ɛd'i.,anfim	s'ɛr'ɛd'-i,Анфим	болеть-NPST.3[SG],Анфим болеет,,,Ok
+16,14,mot'ɛ r'iznas'.,mot'ɛ	r'izna-s',Матрёна	печалиться-PST.3[SG],Матрёна грустила,,,Ok
+17,14,mot'ɛ r'iznas'.,mot'ɛ	r'izna-s',Матрёна	печалиться-PST.3[SG],Матрёна загрустила,,,Ok
+18,14,mot'ɛ r'iznaj.,mot'ɛ	r'izna-j,Матрёна	печалиться-NPST.3[SG],Матрёна грустит,,,Ok
+19,14,ken'd'is' bəznas'.,ken'd'i-s'	bəzna-s',оса-DEF.SG	жужжать-PST.3[SG],Оса жужжала,,,Ok
+20,14,ken'd'is' bəznas'.,ken'd'i-s'	bəzna-s',оса-DEF.SG	жужжать-PST.3[SG],Оса зажужжала,,,*
+21,14,ken'd'is' bəznaj.,ken'd'i-s'	bəzna-j,оса-DEF.SG	жужжать-NPST.3[SG],Оса жужжит,,,Ok
+22,14,ivan kərnas'.,ivan	kərna-s',Иван	храпеть-PST.3[SG],Иван захрапел,,,Ok
+23,14,ivan kərnas'.,ivan	kərna-s',Иван	храпеть-PST.3[SG],Иван храпел,,,Ok
+24,14,ivan kərnaj.,ivan	kərna-j,Иван	храпеть-NPST.3[SG],Иван храпел,,,Ok
+25,14,nasta kozs'.,nasta	koz-s',Настя	кашлять-PST.3[SG],Настя кашлянула,,,Ok
+26,14,nasta kozs'.,nasta	koz-s',Настя	кашлять-PST.3[SG],Настя покашляла,,,Ok
+27,14,nasta kozi.,nasta	koz-i,Настя	кашлять-NPST.3[SG],Настя покашляла,,,Ok
+28,14,son n'ingə luvi es' kn'iganc.,son	n'ingə	luv-i	es'	kn'iga-nc,он	еще	читать-NPST.3[SG]	свой	книга-3SG.POSS.SG.GEN,Он все еще читает свою книгу,,,Ok
+29,14,son šuvəz'ə t'ɛ lotkt' kaftə časctə.,son	šuv-əz'ə	t'ɛ	lotk-t'	kaftə	časctə,он	копать-PST.3SG.O.3SG.S	этот	яма-DEF.SG.GEN	два	час.EL,Он выкопал эту яму за два часа,,,Ok
+30,14,son šuvəz'ə t'ɛ lotkt' kaftə častt.,son	šuv-əz'ə	t'ɛ	lotk-t'	kaftə	čast-t,он	копать-PST.3SG.O.3SG.S	этот	яма-DEF.SG.GEN	два	час-PL,Он копал эту яму два часа,,,*
+31,14,son šuvsi t'ɛ lotkt'.,son	šuv-si	t'ɛ	lotk-t',он	копать-NPST.3SG.O.3SG.S	этот	яма-DEF.SG.GEN,Он (прямо сейчас) копает эту яму,,,*
+32,14,son šuvs' t'ɛ lotkt' esə i lotkas'.,son	šuv-s'	t'ɛ	lotk-t'	esə	i	lotka-s',он	копать-PST.3[SG]	этот	яма-DEF.SG.GEN	в.IN	и	окончить-PST.3[SG],Он покопал эту яму и остановился,,,Ok
+33,14,"vagə, vas'ɛ pəlt̥aj taštə ort' esə.","vagə,	vas'ɛ	pəlt̥a-j	taštə	or-t'	esə",вон	Вася	сжигать-NPST.3[SG]	старый	шуба-DEF.SG.GEN	в.IN,"Смотри, Вася сжигает старую шубу",,,Ok
+34,14,"vagə, vas'ɛ pəlt̥asi taštə ort'.","vagə,	vas'ɛ	pəlt̥a-si	taštə	or-t'",вон	Вася	сжигать-NPST.3SG.O.3SG.S	старый	шуба-DEF.SG.GEN,"Смотри, Вася сжигает старую шубу",,,*
+35,14,məz'ardə mon l'is'ən' duvoru vas'ɛ pəlt̥as' taštə ort' esə.,məz'ardə	mon	l'is'-ən'	duvor-u	vas'ɛ	pəlt̥a-s'	taštə	or-t'	esə,когда	я	выйти-PST.1SG	двор-LA	Вася	жечь-PST.3[SG]	старый	шуба-DEF.SG.GEN	в.IN,"Когда я вышел во двор, Вася сжигал старую шубу",,,Ok
+36,14,məz'ardə mon l'is'ən' duvoru vas'ɛ pəlt̥az'ə taštə ort'.,məz'ardə	mon	l'is'-ən'	duvor-u	vas'ɛ	pəlt̥a-z'ə	taštə	or-t',когда	я	выйти-PST.1SG	двор-LA	Вася	жечь-PST.3SG.O.3SG.S	старый	шуба-DEF.SG.GEN,"Когда я вышел во двор, Вася сжигал старую шубу",,,Ok
+37,14,məz'ardə mon l'is'ən' duvoru vas'ɛ pəlt̥az'ə taštə ort'.,məz'ardə	mon	l'is'-ən'	duvor-u	vas'ɛ	pəlt̥a-z'ə	taštə	or-t',когда	я	выйти-PST.1SG	двор-LA	Вася	жечь-PST.3SG.O.3SG.S	старый	шуба-DEF.SG.GEN,"Когда я вышел во двор, Вася сжёг старую шубу",,,Ok
+38,14,vas'ɛ pəlt̥as' taštə ort' esə kaftə častt i lotkas'.,vas'ɛ	pəlt̥a-s'	taštə	or-t'	esə	kaftə	čast-t	i	lotka-s',Вася	жечь-PST.3[SG]	старый	шуба-DEF.SG.GEN	в.IN	два	час-PL	и	прекратить-PST.3[SG],Вася сжигал старую шубу два часа и прекратил,,,Ok
+39,14,vas'ɛ pəlt̥az'ə taštə ort' kaftə častt i lotkas'.,vas'ɛ	pəlt̥a-z'ə	taštə	or-t'	kaftə	čast-t	i	lotka-s',Вася	жечь-PST.3SG.O.3SG.S	старый	шуба-DEF.SG.GEN	два	час-PL	и	прекратить-PST.3[SG],Вася сжигал старую шубу два часа и прекратил,,,*
+40,14,vas'ɛ pəlt̥as' taštə or kaftə častt.,vas'ɛ	pəlt̥a-s'	taštə	or	kaftə	čast-t,Вася	жечь-PST.3[SG]	старый	шуба	два	час-PL,Вася сжигал старую шубу два часа,,,Ok
+41,14,vas'ɛ pəlt̥as' taštə or kaftə časctə.,vas'ɛ	pəlt̥a-s'	taštə	or	kaftə	časctə,Вася	жечь-PST.3[SG]	старый	шуба	два	час.EL,Вася сжег старую шубу за два часа,,,Ok
+42,14,vas'ɛ mɛn'ci kšn'in' provələkat'.,vas'ɛ	mɛn'ci	kšn'i-n'	provələka-t',Вася	сгибать.NPST.3SG.O.3SG.S	железо-GEN	проволока-DEF.SG.GEN,Вася сгибает железную проволоку,,,Ok
+43,14,"məz'ardə vas'ɛ mɛn'd'əz'ə kšn'in' provələkat', katəs' vor'gəc'.","məz'ardə	vas'ɛ	mɛn'd'-əz'ə	kšn'i-n'	provələka-t',	katə-s'	vor'gəc'",когда	Вася	сгибать-PST.3SG.O.3SG.S	железо-GEN	проволока-DEF.SG.GEN	кошка-DEF.SG.GEN	убежать.PST.3[SG],"Пока Вася сгибал железную проволоку, кошка убежала",,,*
+44,14,vas'ɛ mɛn'd'əz'ə kšn'in' provələkat' kaftə častt.,vas'ɛ	mɛn'd'-əz'ə	kšn'i-n'	provələka-t'	kaftə	čast-t,Вася	сгибать-PST.3SG.O.3SG.S	железо-GEN	проволока-DEF.SG.GEN	два	час-PL,Вася сгибал железную проволоку два часа,,,*
+45,14,"məz'ardə vas'ɛ mɛn'с' kšn'in' provələkat', esə katəs' vor'gəc'.","məz'ardə	vas'ɛ	mɛn'с'	kšn'i-n'	provələka-t',	esə	katə-s'	vor'gəc'",когда	Вася	сгибать.PST.3[SG]	железо-GEN	проволока-DEF.SG.GEN	в.IN	кошка-DEF.SG.GEN	убежать.PST.3[SG],"Пока Вася сгибал железную проволоку, кошка убежала",,,Ok
+46,14,vas'ɛ mɛn'с' kšn'in' provələkat' esə kaftə častt.,vas'ɛ	mɛn'с'	kšn'i-n'	provələka-t'	esə	kaftə	čast-t,Вася	сгибать.PST.3[SG]	железо-GEN	проволока-DEF.SG.GEN	в.IN	два	час-PL,Вася сгибал железную проволоку два часа,,,Ok
+47,22,vas'a kok kečӛštӛ jangə̑len.,vas'a	kok	kečӛ-štӛ	jangə̑l-en,Вася	два	день-IN	уставать-PRET,Вася за два дня устал.,,,Ok
+48,22,vas'a kok kečӛ jangə̑len.,vas'a	kok	kečӛ	jangə̑l-en,Вася	два	день	уставать-PRET,Вася два дня уставал.,,,*
+49,22,ӛrvezäš kə̑rə̑kə̑š kuzen.,ӛrvezäš	kə̑rə̑k-ə̑š	kuz-en,мальчик	гора-ILL	подниматься-PRET,Мальчик поднялся на гору,,,Ok
+50,22,ӛrvezäš kə̑rə̑kə̑š kuzen.,ӛrvezäš	kə̑rə̑k-ə̑š	kuz-en,мальчик	гора-ILL	подниматься-PRET,Мальчик поднимался на гору,,,Ok
+51,22,ӛrvezäš kə̑rə̑kə̑š kuza.,ӛrvezäš	kə̑rə̑k-ə̑š	kuz-a,мальчик	гора-ILL	подниматься-NPST.3SG,Мальчик поднимается на гору,,,Ok
+52,22,vas'a kok s'ekundə̑ štə̑ amasam čüčӛn.,vas'a	kok	s'ekundə̑ -štə̑	amasa-m	čüč-ӛn,Вася	два	секунда-IN	дверь-ACC	закрывать-PRET,Вася закрыл дверь за две секунды,,,Ok
+53,22,vas'a kok s'ekundə̑ amasam čüčӛn.,vas'a	kok	s'ekundə̑	amasa-m	čüč-ӛn,Вася	два	секунда	дверь-ACC	закрывать-PRET,"Вася закрывал дверь две секунды [и, может быть, не закрыл]",,,Ok
+54,22,imn'i kolen.,imn'i	kol-en,лошадь	умирать-PRET,Лошадь умерла,,,Ok
+55,22,imn'i kola.,imn'i	kol-a,лошадь	умирать-NPST.3SG,Лошадь умирает,,,Ok
+56,22,pu jə̑len.,pu	jə̑l-en,дерево	гореть-PRET,Дрова горели,,,Ok
+57,22,pu jə̑len.,pu	jə̑l-en,дерево	гореть-PRET,Дрова сгорели,,,*
+58,22,pu jə̑la.,pu	jə̑l-a,дерево	гореть-NPST.3SG,Дрова горят,,,Ok
+59,22,mӛn' kok cäš sola mə̑č kaštə̑nam.,mӛn'	kok	cäš	sola	mə̑č	kašt-ə̑n-am,я	два	час	село	конец	ходить-PRET-1SG,Я два часа ходил по деревне,,,Ok
+60,22,mӛn' kok cäšӛštӛ sola mə̑č kaštə̑nam.,mӛn'	kok	cäš-ӛštӛ	sola	mə̑č	kašt-ə̑n-am,я	два	час-IN	село	конец	ходить-PRET-1SG,Я за два часа прошел по деревне,,,*
+61,22,maša amalen.,maša	amal-en,Маша	спать-PRET,Маша спала,,,Ok
+62,22,maša amala.,maša	amal-a,Маша	спать-NPST.3SG,Маша спит,,,Ok
+63,22,vas'a mašam jaraten.,vas'a	maša-m	jarat-en,Вася	Маша-ACC	любить-PRET,Вася любил Машу,,,Ok
+64,22,vas'a mašam jaraten.,vas'a	maša-m	jarat-en,Вася	Маша-ACC	любить-PRET,Вася полюбил Машу,,,Ok
+65,22,vas'a mašam jarata.,vas'a	maša-m	jarat-a,Вася	Маша-ACC	любить-NPST.3SG,Вася любит Машу,,,Ok
+66,22,lem šapen.,lem	šap-en,суп	киснуть-PRET,Суп испортился,,,Ok
+67,22,anžə̑: pet'ä keä.,anžə̑:	pet'ä	ke-ä,смотреть.IMP	Петя	идти-NPST.3SG,Смотри: Петя идет!,,,Ok
+68,22,anžə̑: pet'ä keä.,anžə̑:	pet'ä	ke-ä,смотреть.IMP	Петя	идти-NPST.3SG,Смотри: Петя уходит!,,,Ok
+69,22,vas'a školə̑š ken.,vas'a	škol-ə̑š	ke-n,Вася	школа-ILL	идти-PRET,Вася ушел в школу,,,Ok
+70,22,tӛ mə̑čket sär ken kazan'ə̑ š.,tӛ	mə̑č-k-et	sär	ke-n	kazan'-ə̑ š,тот	конец-ILL2-POSS.2SG	Сяр	идти-PRET	Казань-ILL,Как раз мимо той [деревни] шел на Казань [герой легенды] Сяр,,,Ok
+71,22,šolə̑ kə̑rgə̑žə̑n.,šolə̑	kə̑rgə̑ž-ə̑n,вор	бежать-PRET,Вор бежал,,,Ok
+72,22,šolə̑ kə̑rgə̑žə̑n.,šolə̑	kə̑rgə̑ž-ə̑n,вор	бежать-PRET,Вор убежал,,,Ok
+73,22,šolə̑ kə̑rgə̑žə̑n.,šolə̑	kə̑rgə̑ž-ə̑n,вор	бежать-PRET,Вор убегал,,,Ok
+74,22,"šolə̑ kə̑rgə̑žeš, kə̑čə̑da tӛdӛm.","šolə̑	kə̑rgə̑ž-eš,	kə̑čə̑-da	tӛdӛ-m",вор	бежать-NPST.3SG	держать-IMP.2PL	он-ACC,"Вор бежит, держите его",,,Ok
+75,22,vas'a šišken.,vas'a	šišk-en,Вася	свистеть-PRET,Вася посвистел,,,Ok
+76,22,vas'a šišken.,vas'a	šišk-en,Вася	свистеть-PRET,Вася свистнул один раз,,,*
+77,22,vas'a šiškalten.,vas'a	šišk-alt-en,Вася	свистеть-PUN-PRET,Вася свистнул один раз,,,Ok
+78,23,ɤzba jan-dɤ,ɤzba 	jan-dɤ,дом	гореть-PST,Дом загорелся.,,,Ok
+79,23,ɤzba ike sägat bujɤna jan-dɤ,ɤzba 	ike	sägat 	bujɤna 	jan-dɤ,дом	два	час	в.течение	гореть-PST,Дом два часа горел {ПК: а затем огонь все-таки удалось остановить}.,,,Ok
+80,23,ɤzba ike sägat ečendä jan-dɤ,ɤzba 	ike	sägat 	ečendä 	jan-dɤ,дом	два	час	за	гореть-PST,Дом за два часа сгорел.,,,Ok
+81,23,ɤzba jan-a,ɤzba 	jan-a,дом	гореть-ST.IPFV,Дом горит.,,,Ok
+82,23,marat kul-ɤ-n selk-te,marat 	kul-ɤ-n	selk-te,Марат	рука-3-OBL.ACC	махать-PST,Марат помахал рукой.,,,Ok
+83,23,marat jeger-de,marat 	jeger-de,Марат	бегать-PST,Марат (по)бегал.,,,Ok
+84,23,marat jɤkl-a-dɤ,marat 	jɤkl-a-dɤ,Марат	спать-ST-PST,Марат заснул.,,,Ok
+85,23,su kajn-a-dɤ,su	kajn-a-dɤ,вода	кипеть-ST-PST,Вода закипела.,,,Ok
+86,23,marat jetker-de,marat	jetker-de,Марат	кашлять-PST,Марат покашлял.,,,Ok
+87,23,marat jetker-de,marat	jetker-de,Марат	кашлять-PST,Марат кашлянул.,,,Ok
+88,23,marat jɤtkɤr-ä,marat	jetker-de,Марат	кашлять-ST.IPFV,Марат кашляет.,,,Ok
+89,23,räšit marat-ka ɤšan-a,räšit 	marat-ka	ɤšan-a,Рашит	Марат-DAT	верить-ST.IPFV,Рашит верит Марату.,,,Ok
+90,23,čɤbɤn bezeld-i,čɤbɤn 	bezeld-i,муха	жужжать-ST.IPFV,Муха жужжит.,,,Ok
+91,23,marat ike minut bujɤna jeger-de,marat 	ike 	minut 	bujɤna 	jeger-de,Марат	два	минута	в.течение	бегать-PST,Марат (по)бегал две минуты.,,,Ok
+92,23,daut ül-dɤ,daut	ül-dɤ,Даут	умирать-PST,Даут умер.,,,Ok
+93,23,daut ül-ä,daut	ül-ä,Даут	умирать-ST.IPFV,Даут умирает.,,,Ok
+94,23,daut ar-ɤ-dɤ,daut	ar-ɤ-dɤ,Даут	уставать-ST-PST,Даут устал.,,,Ok
+95,23,daut ar-ɤj,daut	ar-ɤj,Даут	уставать-ST.IPFV,Даут устает.,,,Ok
+96,23,bäräŋge čer-e-de,bäräŋge 	čer-e-de,картошка	гнить-ST-PST,Картошка сгнила.,,,Ok
+97,23,bäräŋge čer-e-de,bäräŋge 	čer-e-de,картошка	гнить-ST-PST,Картошка была охвачена гниением (в течение некоторого времени).,,,Ok
+98,23,daut bala-sɤ-n-a zadača-nɤ aŋnat-tɤ,daut	bala-sɤ-n-a	 zadača-nɤ	aŋnat-tɤ,Даут	сын-3SG-OBL-DAT	задача-ACC	объяснять-PST,Даут объяснил сыну задачу.,,,Ok
+99,23,daut bala-sɤ-n-a zadača-nɤ aŋnat-tɤ,daut	bala-sɤ-n-a	 zadača-nɤ	aŋnat-tɤ,Даут	сын-3SG-OBL-DAT	задача-ACC	объяснять-PST,Даут объяснял сыну задачу (в течение некоторого времени).,,,Ok
+100,23,daut bala-sɤ-na ike sägatj bujɤna zadača-nɤ aŋnat-tɤ,daut	bala-sɤ-n-a	ike 	sägatj 	bujɤna 	zadača-nɤ	aŋnat-tɤ,Даут	сын-3SG-OBL-DAT	два	час	в.течение	задача-ACC	объяснять-PST,Даут два часа объяснял сыну задачу.,,,Ok
+101,23,daut bala-sɤ-na ike sägatj bujɤna zadača-nɤ aŋnat-tɤ,daut	bala-sɤ-n-a	ike 	sägatj 	ečendä	zadača-nɤ	aŋnat-tɤ,Даут	сын-3SG-OBL-DAT	два	час	за	задача-ACC	объяснять-PST,Даут за два часа объяснил сыну задачу.,,,Ok
+102,23,daut kɤr-nɤ sukal-a-dɤ,daut	kɤr-nɤ	sukal-a-dɤ,Даут	поле-ACC	пахать-ST-PST,Даут вспахал поле.,,,Ok
+103,23,daut kɤr-nɤ sukal-a-dɤ,daut	kɤr-nɤ	sukal-a-dɤ,Даут	поле-ACC	пахать-ST-PST,Даут пахал поле.,,,Ok
+104,23,daut ike sägat bujɤna ar-ɤ-dɤ,daut	ike 	sägat	ečendä	ar-ɤ-dɤ,Даут	два	час	за	уставать-ST.PST,Даут за два часа устал.,,,Ok
+105,23,marat akča tap-tɤ,daut	akča 	tap-tɤ,Марат	деньги	находить-PST,Марат нашел деньги.,,,Ok
+106,23,marat akča tap-tɤ,daut	akča 	tab-a,Марат	деньги	находить-ST-IPFV,Марат находит деньги (в данный момент).,,,*
+107,23,marat akča tap-tɤ,daut	akča 	tab-a,Марат	деньги	находить-ST-IPFV,Марат находит деньги (регулярно).,,,Ok
+108,23,daut bu burɤč-nɤ aŋn-a-dɤ,daut	bu 	burɤč-nɤ	aŋn-a-dɤ,Даут	этот	задача-ACC	понимать-ST-PST,Даут понял эту задачу.,,,Ok
+109,23,daut bu burɤč-nɤ aŋn-a-dɤ,daut	bu 	burɤč-nɤ	aŋn-a-dɤ,Даут	этот	задача-ACC	понимать-ST-PST,Даут понимал эту задачу (в течение какого-то времени).,,,Ok
+110,23,daut bu burɤč-nɤ aŋn-ɤj,daut	bu 	burɤč-nɤ	aŋn-ɤj,Даут	этот	задача-ACC	понимать-ST.IPFV,Даут понимает эту задачу.,,,Ok
+111,23,marat-ka bu külmäk jar-a-dɤ,marat-ka	bu 	külmäk 	jar-a-dɤ,Марат-DAT	этот	рубашка	подходить-ST-PST,Марату подошла эта рубашка.,,,Ok
+112,23,marat-ka bu külmäk jar-a-dɤ,marat-ka	bu 	külmäk 	jar-a-dɤ,Марат-DAT	этот	рубашка	подходить-ST-PST,Марату подходила эта рубашка.,,,Ok
+113,23,marat-ka bu külmäk jar-a-dɤ,marat-ka	bu 	külmäk 	jar-ɤj,Марат-DAT	этот	рубашка	подходить-ST.IPFV,Марату подходит эта рубашка.,,,Ok
+114,23,marat büre-dän kurk-tɤ,marat	büre-dän	kurk-tɤ,Марат	волк-ABL	бояться-PST,Марат испугался волка.,,,Ok
+115,23,marat büre-dän kurk-tɤ,marat	büre-dän	kurk-tɤ,Марат	волк-ABL	бояться-PST,Марат боялся волка (в течение какого-то времени).,,,Ok
+116,23,marat büre-dän kurk-tɤ,marat	büre-dän	kurk-a,Марат	волк-ABL	бояться-ST.IPFV,Марат боится волка.,,,Ok
+117,23,daut räšit-ne kür-de,daut	räšit-ne	kür-de,Даут	Рашит-ACC	видеть-PST,Даут увидел Рашита.,,,Ok
+118,23,daut räšit-ne kür-ä,daut	räšit-ne	kür-ä,Даут	Рашит-ACC	видеть-ST.IPFV,Даут видит Рашита.,,,Ok
+119,23,räšit marat-ka ɤšan-dɤ,räšit 	marat-ka	ɤšan-dɤ,Рашит	Марат-ACC	верить-PST,Рашит поверил Марату.,,,Ok
+120,23,räšit marat-ka ɤšan-a,räšIt 	marat-ka	ɤšan-a,Рашит	Марат-ACC	верить-ST.IPFV,Рашит верит Марату.,,,Ok
+121,23,marat räšit-kä ike minut bujɤna tɤtɤn-dɤ,marat 	räšit-kä	ike 	minut 	bujɤna 	tɤtɤn-dɤ,Марат	Рашит-DAT	два	минута	в.течение	хвататься-PST,Марат находился в тактильном контакте с Рашитом две минуты.,,,Ok
+122,23,marat räšit-kä ike minut bujɤna kagɤl-ɤ-p tɤr-dɤ,marat 	räšit-kä	ike 	minut 	bujɤna 	kagɤl-dɤ	tɤr-dɤ,Марат	Рашит-DAT	два	минута	в.течение	трогать-PST	стоять-PST,Марат находился в тактильном контакте с Рашитом две минуты.,,,Ok
+123,23,daut awɤrtu-dan azaplan-dɤ,daut 	awɤrtu-dan	azaplan-dɤ,Даут	боль-ABL	мучиться-ST.IPFV,Даут мучился от боли (в течение какого-то времени).,,,Ok
+124,23,daut awɤrtu-dan azaplan-dɤ,daut 	awɤrtu-dan	azaplan-a,Даут	боль-ABL	мучиться-PST,Даут мучается от боли,,,Ok
+125,23,čeben bɤzɤld-ä-de,čeben 	bezeld-ä-de,муха	жужжать-ST-PST,Муха пожужжала.,,,Ok
+126,23,čeben bezeld-i,čeben 	bezeld-i,муха	жужжать-ST.IPFV,Муха жужжит.,,,Ok
+127,23,marat gɤrl-a-dɤ,marat	gɤrl-a-dɤ,Марат	храпеть-ST-PST,Марат захрапел.,,,Ok
+128,23,marat gɤrl-a-dɤ,marat	gɤrl-a-dɤ,Марат	храпеть-ST-PST,Марат похрапел (в течение какого-то времени).,,,Ok
+129,23,marat gɤrl-ɤj,marat	gɤrl-ɤj,Марат	храпеть-ST.IPFV,Марат храпит.,,,Ok
+130,23,su kajn-a-dɤ,su	kajn-a-dɤ,вода	кипеть-ST-PST,Вода закипела.,,,Ok
+131,23,su kajn-ɤj,su	kajn-ɤj,вода	кипеть-ST.IPFV,Вода кипит.,,,Ok
+132,23,daut mišen-gä at-tɤ,daut 	mišen-gä	at-tɤ,Даут	мишень-DAT	стрелять-PST,Даут пострелял в мишень.,,,Ok
+133,23,daut mišen-gä at-tɤ,daut 	mišen-gä	at-tɤ,Даут	мишень-DAT	стрелять-PST,Даут выстрелил в мишень.,,,Ok
+134,23,daut mišen-gä at-a,daut 	mišen-gä	at-a,Даут	мишень-DAT	стрелять-ST.IPFV,Даут стреляет в мишень.,,,Ok
+135,23,marat tɤr-dɤ,marat	tɤr-dɤ,Марат	стоять-PST,Марат встал.,,,Ok
+136,23,marat tɤr-dɤ,marat	tɤr-dɤ,Марат	стоять-PST,Марат постоял.,,,Ok
+137,23,marat tɤr-a,marat	tɤr-a,Марат	стоять-ST.IPFV,Марат стоит.,,,Ok
+138,23,marat tɤr-a,marat	tɤr-a,Марат	стоять-ST.IPFV,Марат встает.,,,Ok
+139,23,marat balɤk tɤt-tɤ,marat	balɤk 	tɤt-tɤ,Марат	рыба	ловить-PST,Марат поймал рыбу.,,,Ok
+140,23,marat balɤk tɤt-tɤ,marat	balɤk 	tɤt-tɤ,Марат	рыба	ловить-PST,Марат позанимался рыбной ловлей.,,,Ok
+141,23,marat balɤk tɤt-tɤ,marat	balɤk 	tɤt-tɤ,Марат	рыба	ловить-PST,Марат подержал рыбу.,,,Ok
+142,23,marat balɤk tɤt-a,marat	balɤk 	tɤt-a,Марат	рыба	ловить-ST.IPFV,Марат ловит рыбу.,,,Ok
+143,23,marat balɤk tɤt-a,marat	balɤk 	tɤt-a,Марат	рыба	ловить-ST.IPFV,Марат держит рыбу.,,,Ok
+144,23,marat kazan-da jäš-ä-de,marat 	kazan-da	jäš-ä-de,Марат	Казань-LOC	жить-ST-PST,Марат (по)жил в Казани.,,,Ok
+145,23,marat kazan-da jäš-ä-de,marat 	kazan-da	jäš-ä-de,Марат	Казань-LOC	жить-ST-PST,Марат поселился в Казани.,,,*
+146,23,marat kazan-da jäš-i,marat 	kazan-da	jäš-i,Марат	Казань-LOC	жить-ST.IPFV,Марат живет в Казани.,,,Ok
+147,23,marat alsu-ga bärel-ä,marat	alsu-ga	bärel-ä,Марат	Алсу-DAT	касаться-ST.IPFV,Марат касается Алсу.,,,Ok
+148,23,marat alsu-ga bärel-ä,marat	alsu-ga	bärel-ä,Марат	Алсу-DAT	касаться-ST.IPFV,Марат притрагивается к Алсу.,,,Ok
+149,24,Патиматиди лъен охонлъи.,Патимати-ди	лъен	охон-лъи,Патимат-ERG	вода	кипеть-CAUS.AOR,Патимат вскипятила воду,,,Ok
+150,24,Патиматиди лъен охонлъи.,Патимати-ди	лъен	охон-лъи,Патимат-ERG	вода	кипеть-CAUS.AOR,[Куда ходила Патимат?] Патимат поставила воду кипятиться,,,*
+151,24,Патиматиди лъен охонлъи.,Патимати-ди	лъен	охон-лъи,Патимат-ERG	вода	кипеть-CAUS.AOR,"[Почему вода тёплая?] Патимат покипятила воду [, чтобы её немного подогреть]",,,*
+152,24,Патиматиди лъен охонлъир.,Патимати-ди	лъен	охон-лъи-р,Патимат-ERG	вода	кипеть-CAUS-PROG,Патимат кипятит воду,,,Ok
+153,24,Хадижат йекӏуъи.,Хадижат	йекӏуъи,Хадижат 	плакать.AOR,Хадижат заплакала,,,Ok
+154,24,Хадижат йекӏуъи.,Хадижат	йекӏуъи,Хадижат 	плакать.AOR,Хадижат плакала,,,Ok
+155,24,Хадижат йекӏуъир.,Хадижат	йекӏуъи-р,Хадижат 	плакать-PROG,[Где сейчас Хадижат?] Хадижат плачет,,,Ok
+156,24,Али велълъи.,Али	велълъи,Али	смеяться.AOR,Али засмеялся,,,Ok
+157,24,Али велълъи.,Али	велълъи,Али	смеяться.AOR,Али посмеялся,,,*
+158,24,Али велълъир.,Али	велълъи-р,Али	смеяться-PROG,[Что сейчас делает Али?] Али смеётся,,,Ok
+159,24,Алиди кампета бекъашулъи.,Али-ди	кампета	бекъашу-лъи,Али-ERG	конфета	прятаться-CAUS.AOR,Али спрятал конфету,,,Ok
+160,24,Алиди бигьу ригилди кампета бекъашулъи.,Али-ди	бигьу	ригил-ди	кампета	бекъашу-лъи,Али-ERG	большой	время-IN.LAT	конфета	прятаться-CAUS.AOR,"Али долго прятал конфету [заглядывал во все шкафы, искал место]",,,*
+161,24,Алиди инчи бекъашулъир.,Али-ди	инчи	бекъашу-лъи-р,Али-ERG	яблоко	прятаться-CAUS-PROG,"Али прячет яблоко [бегает, ищет место]",,,Ok
+162,24,Патимативо Али гъаъо.,Патимати-во	Али	гъаъо,Патимат-AFF	Али	видеть.AOR,Патимат увидела Али,,,Ok
+163,24,Патимативо Али гъаъо.,Патимати-во	Али	гъаъо,Патимат-AFF	Али	видеть.AOR,Патимат смотрела на Али,,,*
+164,24,Патимативо Али гъаъор.,Патимати-во	Али	гъаъо-р,Патимат-AFF	Али	видеть-PROG,Патимат видит Али,,,Ok
+165,24,Алиди зинв кусти.,Али-ди	зинв	кусти,Али-ERG	корова	искать.AOR,Али нашёл корову,,,Ok
+166,24,Алиди зинв кусти.,Али-ди	зинв	кусти,Али-ERG	корова	искать.AOR,"Али искал корову [ходил по всему селу, всех спрашивал]",,,Ok
+167,24,Алиди зинв кустир.,Али-ди	зинв	кусти-р,Али-ERG	корова	искать-PROG,Али ищет корову [ходит по всему селу],,,Ok
+168,24,денни биччи одорукьа.,ден-ни	биччи	одорукьа,я-ERG	поймать	бабочка,Я поймала бабочку,,,Ok
+169,24,денни биччи одорукьа.,ден-ни	биччи	одорукьа,я-ERG	поймать	бабочка,Я ловила бабочку [долго пыталась поймать],,,*
+170,24,денни одорукьа биччир.,ден-ни	одорукьа	биччи-р,я-ERG	бабочка	поймать-PROG,Я ловлю бабочку,,,Ok
+171,24,Али кьихон.,Али	кьихон,Али	заснуть.AOR,Али заснул,,,Ok
+172,24,Али кьихон.,Али	кьихон,Али	заснуть.AOR,Али поспал [и пошёл работать],,,*
+173,24,Али кьихон.,Али	кьихон,Али	заснуть.AOR,Али засыпал [долго],,,Ok
+174,24,Али кьихомалло.,Али	кьихо-малло,Али	заснуть-PROG,"[Я зашла в комнату, а] Али засыпает, [он глаз открыл и сказал, чтобы его не трогали]",,,Ok
+175,24,Али кьихомалло.,Али	кьихо-малло,Али	заснуть-PROG,"[Я зашла в комнату, а] Али спит",,,*
+176,24,Али вуъо.,Али	вуъо,Али	прийти.AOR,Али пришёл,,,Ok
+177,24,Али вуъо.,Али	вуъо,Али	прийти.AOR,"Али приходил [долго, я в окно смотрела и видела, как он идёт]",,,*
+178,24,Али вуъор.,Али	вуъо-р,Али	прийти-PROG,"Али приходит [я в окно смотрю и вижу, как он идёт]",,,*
+179,24,денни инчи бихи устулуъакку.,ден-ни	инчи	бихи	устулу-ъа-кку,я-ERG	яблоко	брать.AOR	стол-ON-ELL,Я взяла яблоко со стола,,,Ok
+180,24,денни суни инчи бихи устулуъакку.,ден-ни	суни	инчи	бихи	устулу-ъа-кку,я-ERG	вчера	яблоко	брать.AOR	стол-ON-ELL,Я вчера брала яблоко со стола [тянулась за ним и уронила чашку],,,*
+181,24,денни инчи бихир устулуъакку.,ден-ни	инчи	бихи-р	устулу-ъа-кку,я-ERG	яблоко	брать-PROG	стол-ON-ELL,Я беру яблоко со стола [тянусь за ним],,,Ok
