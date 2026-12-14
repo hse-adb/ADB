@@ -1,6 +1,20 @@
-Вид в марийском языке словоизменительный; основными формами для исследования акциональности являются Претерит (перфектив) и Настояще-будущее (имперфектив).
-Видо-временная система марийского языка имеет пять ядерных глагольных форм – Настояще-будущее время, Претерит, Исторический претерит, Имперфект и Плюсквамперфект.
-Формы Настояще-будущего времени допускают употребления с временной референцией к настоящему и будущему. Референция к настоящему предполагает прогрессивную и хабитуальную интерпретации, референция к будущему – перфективную.
-Форма Имперфекта является имперфективной формой с временной референцией к прошлому, допускающей прогрессивную и хабитуальную интерпретации.
-Временная референция к прошлому в марийском языке также возможна с помощью форм Претерита и Исторического претерита. В настоящее время Исторический претерит в контекстах с соответствующей временной референцией замещается Претеритом, который представляет собой продукт недавнего диахронического развития перфекта. Форма Претерита допускает перфективную и хабитуальную интерпретации, а также прогрессивную интерпретацию для глаголов некоторых акциональных классов.
-Форма Плюсквамперфекта чаще всего используется в качестве относительного времени, обозначая ситуацию, завершившуюся до времени перспективы (англ. perspective time, см. [Bohnemeyer 2014]) в прошлом или в контекстах аннулированного результата.
+This description is based on the sources for the Meadow Mari data (Tatevosov 2002: 100; Tatevosov 2016: 380-389) and was written by Anastasia Antsupova & Stiopa Mikhailov.
+
+Meadow Mari has an inflectional aspect system. The main forms used for the study of actionality are the Preterite (perfective) formed with *-ən/-en* and the Present-Future (imperfective) formed with *-eš/-a*. The Present-Future allow uses with temporal reference to the present (episodic or habitual) and to the future. Only present episodic uses of the Present-Future were used for the classification. 
+
+<example>
+
+The Preterite allows both perfective and imperfective uses with reference to the past, but the imperfective uses are lexically restricted as discussed below. In general, perfective uses of the Preterite were used for the classification.
+
+<example>
+
+A peculiar feature of Meadow Mari is its lexical restrictions on imperfective uses of the Preterite. In perfective uses we find the expected difference between weak telic verbs <ES P, P> and strong telic verbs <ES, P>: only weak telic verbs can describe a delimited process in the Preterite. In the imperfective uses, however, the Preterite shows the same contrast between the two classes. An imperfective Preterite is only possible with verbs of weak classes (in particular, the weak telic class), while it is unavailable for verbs of the strong telic class. As noted by Tatevosov (2016: 386-389), this presents a significant problem for theories of the aspect-actionality interface.
+
+<EXAMPLES>
+
+Another device for temporal reference to the past in Meadow Mari is the Historical Preterite fromed by *-o/-əš*. The Historical Preterite is being replaced by the Preterite in most past contexts except for historical narratives.
+
+References
+
+Tatevosov, Sergei. 2002. Teoriya aktsional’nosti i mariiskii glagol [Theory of actionality and the Mari verb]. In Lingvisticheskii bespredel: Sb. st. k 70-letiyu A. I. Kuznetsovoi [Linguistic mayhem: Collection of papers for A. I. Kuznetsova’s 70th anniversary], 95–105. Moscow: Moscow University Press.  
+Tatevosov, Sergei. 2016. Glagol'nye klassy i tipologiya aktsional'nosti [Verb classes and the typology of actionality]. Moscow: Jazyki Skavjanskikh Kultur.
