@@ -1,0 +1,16 @@
+This description is based on the source for the Bagwalal data (Tatevosov 2002: 358-359; Tatevosov 2016: 380) and was written by Stiopa Mikhailov.
+
+Bagwalal has an inflectional aspect system. The Imperfective is morphologically marked by *-ra- / -rā-* which the Imperfective Participle and Converb are based on. The main forms used for the study of actionality are the Preterite (perfective) formed by the underived stem and the Present (imperfective) formed by the Imperfective Converb and the auxiliary *ek’_oa* 'be'. The Preterite is restricted to perfective uses in the past and the Present is restricted to imperfective uses in the present. Only episodic uses of the Present were taken into consideration.
+
+<EXAMPLES>
+
+The tense-aspect system of Bagwalal additionally includes an evidential distinction between the unmarked Preterite series and the indirect Perfect series. For details on the system with its numerous other TAM forms including the futures, see (Tatevosov 2002, 2016, Dobrushina et al. 2001).
+
+References
+
+Dobrušina, Nina, & Kibrik, Aleksandr E. & Tatevosov, Sergei (2001). Glagol. [Verbal inflection.] In
+Kibrik, Aleksandr E. (ed.) (2001). Bagvalinskij jazyk: Grammatika, teksty, slovari. [Bagvalal:
+Grammar, texts, and dictionary]. Moscow: Nasledie. 67–126.
+Tatevosov, Sergei. 2002. The parameter of actionality. Linguistic Typology 6(3). 317–401. DOI: https://doi.org/10.1515/lity.2003.003  
+Tatevosov, Sergei. 2016. Glagol'nye klassy i tipologiya aktsional'nosti [Verb classes and the typology of actionality]. Moscow: Jazyki Skavjanskikh Kultur.
+
