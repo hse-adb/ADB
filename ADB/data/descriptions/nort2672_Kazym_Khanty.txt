@@ -1,0 +1,18 @@
+﻿This description was written by Stiopa Mikhailov and is based on original fieldwork by members of the Kazym Khanty field project led by Svetlana Toldova and Alexey Kozlov at the HSE University (Moscow) and the Lomonosov MSU. The data were collected by Oleg Kochko and other members of the project and were annotated by Oleg Kochko.
+
+Kazym Khanty has an inflectional aspect system. The main perfective form is the Past Tense and the main imperfective form is the Non-Past Tense. Neither form is aspectually marked [Kaksin 2010: 101-102] and both can therefore describe perfective and imperfective situations. Only perfective uses were considered for the Past and only present imperfective uses were considered for the Present.
+
+<EXAMPLES>
+
+Kazym Khanty also has a limited amount of aspectual derivations and modifiers. The Momentative -ɛm (Makarchuk 2027) is used with some multiplicative verbs form semelfactives (actional meaning Q) via , while for others Q is available for the underived stem.
+
+<EXAMPLES>
+
+Some verbs may co-occur with a preverb such as ??? to express a telic reading (ES or EP), but a preverb is never obligatory for this.
+
+<EXAMPLES>
+
+References
+
+Kaksin, Andrei. 2010. Kazymskii dialekt khantyiskogo yazyka [Kazym dialect of the Khanty language] 2nd ed. Khanty-Mansiisk: IITs YuGU.  
+Makarchuk I. 2027. How to make a “small” eventuality: mereology vs. duration in verbal attenuativization. (to appear in) Linguistics. 
