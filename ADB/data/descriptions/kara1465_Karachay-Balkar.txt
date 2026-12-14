@@ -1,2 +1,15 @@
-Вид в карачаево-балкарском языке словоизменительный. Основными формами для акциональности являются формы прошедшего времени (перфектив) и настоящего времени (имперфектив) [Lyutikova et al 2006], [Татевосов 2016].
-Другими аспектуально значимыми категориями являются акциональная модификация с помощью вспомогательного глагола tur ‘стоять’, а также каузативиция и пассивизация.
+This description is based on the source for the Bagwalal data (Tatevosov 2016: 363-368; Liutikova et al. 2006) and was written by Stiopa Mikhailov.
+
+Karachay-Balkar has an inflectional aspect system. The main imperfective form is the Present formed with *-a/-e/-j* (with vowel harmony) and the main perfective form is the Perfect formed with *-ʁan/-gan/-xan* (with vowel harmony). The Present has episodic and habitual uses describing the present. The Perfect has perfective episodic uses and habitual uses describing the past. Both forms are only considered in episodic uses for the classification.
+
+<EXAMPLES>
+
+Additionally, Karachay-Balkar has another past perfective form, the Preterite in *-dɨ* (with vowel harmony), which shows a functionally identical distribution to the Perfect. The only difference seems to be in frequency with the Perfect being 6 times more frequent in narratives according to (Kibrik 2002). Tatevosov (2016) hypothesizes that the Preterite is being replaced by the Perfect in a manner similar to the situation in many other TAM systems elsewhere.
+
+References
+
+Kibrik, Andrei A. 2002. Discourse status of clauses in Karachay-­Balkar: A corpus-­based and experimental study. Manuscript. Moscow: Institute of Linguistics RAS, 2002.
+
+Liutikova, Ekaterina & Tatevosov, Sergei & Ivanov, Mikhail & Pazel’skaya, Anna & Shluinsky, Andrej. 2006. Struktura sobytiia i semantika glagola v karachaevo-balkarskom iazyke [Event structure and verbal meaning in Karachay-Balkar]. Moskva: IMLI RAN.
+
+Tatevosov, Sergei. 2016. Glagol'nye klassy i tipologiya aktsional'nosti [Verb classes and the typology of actionality]. Moscow: Jazyki Skavjanskikh Kultur.
